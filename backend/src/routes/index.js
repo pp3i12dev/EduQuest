@@ -1,5 +1,6 @@
 import { Router } from 'express';
 
+import directUploadRoutes from './directUpload.routes.js';
 import authRoutes from './auth.routes.js';
 import usersRoutes from './users.routes.js';
 import institutionsRoutes from './institutions.routes.js';
@@ -22,6 +23,7 @@ import serviceConfigRoutes from './serviceConfig.routes.js';
 
 const router = Router();
 
+router.use('/direct-upload', directUploadRoutes);
 router.use('/auth', authRoutes);
 router.use('/users', usersRoutes);
 

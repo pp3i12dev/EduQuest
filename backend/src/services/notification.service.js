@@ -75,7 +75,7 @@ export const notificationService = {
             const published = await this.publish(notice, options);
             // Despertar inmediatamente el procesador: no hace falta esperar
             // hasta el siguiente intervalo de 30 segundos.
-            if (published > 0) {
+            if (published > 0 && process.env.VERCEL !== '1') {
                 void processPendingNotificationEmails().catch(error => {
                     console.error('[EarlyNotice][EMAIL] Error al activar la cola:', error);
                 });

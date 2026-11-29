@@ -7,10 +7,14 @@ const INTERVAL_MS = 30_000;
 let timer = null;
 let processing = false;
 
-export const processPendingNotificationEmails = async () => {
+export const processPendingNotificationEmails = async ({strict=false}={}) => {
   if (processing) return;
   processing = true;
   try {
+    const db=getPrisma();
+    const stale={channel:'EMAIL',status:'PROCESSING',updatedAt:{lt:new Date(Date.now()-15*60_000)}};
+    await db.notificationDelivery.updateMany({where:{...stale,attempts:{gte:3}},data:{status:'FAILED',lastError:'Procesamiento interrumpido'}});
+    await db.notificationDelivery.updateMany({where:{...stale,attempts:{lt:3}},data:{status:'PENDING'}});
     const pending = await repo.listPending(20);
     for (const { id } of pending) {
       // Si el colegio todavía no configuró SMTP, conservar la entrega pendiente
@@ -82,6 +86,7 @@ export const processPendingNotificationEmails = async () => {
     }
   } catch (error) {
     console.error('[EduQuest][EMAIL] Error consultando entregas:', error);
+    if(strict) throw error;
   } finally {
     processing = false;
   }

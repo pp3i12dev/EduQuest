@@ -23,6 +23,7 @@ const MULTER_MESSAGES = {
 };
 
 export const uploadContents = (req, res, next) => {
+    if (req.is('application/json')) return next();
     upload.array('files', MAX_FILES)(req, res, (error) => {
         if (!error) return next();
 

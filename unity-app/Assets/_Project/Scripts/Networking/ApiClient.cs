@@ -17,8 +17,23 @@ public class ApiClient
     public Task<TResponse> PostAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("POST", endpoint, body);
     public Task<TResponse> PatchAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("PATCH", endpoint, body);
     // Descarga binaria autenticada. No se expone el JWT en URLs externas.
+    private class FileLink { public string url; }
     public async Task<byte[]> GetBytesAsync(string endpoint)
     {
+        if (!sessionManager.IsLoggedIn) throw new ApiException("Iniciá sesión para descargar el material.");
+        var link = await GetAsync<FileLink>(endpoint + "?link=1");
+        if (!string.IsNullOrEmpty(link?.url))
+        {
+            if (!link.url.StartsWith("https://")) throw new ApiException("URL de descarga inválida.");
+            using (var direct = UnityWebRequest.Get(link.url))
+            {
+                direct.timeout = 60;
+                var op = direct.SendWebRequest();
+                while (!op.isDone) await Task.Yield();
+                if (direct.result != UnityWebRequest.Result.Success) throw new ApiException("No se pudo descargar el archivo de R2.");
+                return direct.downloadHandler.data;
+            }
+        }
         if (!sessionManager.IsLoggedIn) throw new ApiException("Iniciá sesión para descargar el material.");
         using (var request = UnityWebRequest.Get(baseUrl + endpoint))
         {
