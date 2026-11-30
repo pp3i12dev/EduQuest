@@ -66,8 +66,8 @@ app.post('/internal/web-push/drain', async (req, res) => {
     if (!authorization.startsWith('Bearer ') || !constantTimeEqual(authorization.slice(7), secret))
         return res.sendStatus(401);
     try {
-        await Promise.all([processWebPushQueue({strict:true}),processPendingNotificationEmails({strict:true})]);
-        return res.json({ ok: true });
+        const [, email] = await Promise.all([processWebPushQueue({strict:true}),processPendingNotificationEmails({strict:true})]);
+        return res.json({ ok: true, email });
     } catch (error) {
         console.error('[EduQuest][PUSH] Recuperacion fallida:', error);
         return res.sendStatus(503);
