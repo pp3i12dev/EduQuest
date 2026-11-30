@@ -1,7 +1,7 @@
 
 const BASE_URL = (
     import.meta.env.VITE_API_URL ||
-    'http://localhost:3000/api'
+    (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api')
 ).replace(/\/$/, '');
 
 /**
@@ -124,6 +124,13 @@ export const earlyNoticeService = {
 
     deleteHistory(token, id) {
         return request(`/early-notices/${id}/history`, token, { method: 'DELETE' });
+    },
+
+    deleteHistoryBatch(token, ids) {
+        return request('/early-notices/history/bulk', token, {
+            method: 'DELETE',
+            body: JSON.stringify({ ids }),
+        });
     },
 
     getHistory(token, id) {

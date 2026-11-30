@@ -1,11 +1,18 @@
 import { getPrisma } from '../config/prisma.js';
 
 export const notificationEmailRepository = {
-  async listPending(limit = 20) {
+  async listPending(institutionIds, limit = 20) {
+    if (!institutionIds.length) return [];
     return getPrisma().notificationDelivery.findMany({
-      where: { channel: 'EMAIL', status: 'PENDING', attempts: { lt: 3 } },
+      where: {
+        channel: 'EMAIL', status: 'PENDING', attempts: { lt: 3 },
+        notification: { is: { OR: [
+          { earlyNotice: { is: { institutionId: { in: institutionIds } } } },
+          { institutionEvent: { is: { institutionId: { in: institutionIds } } } },
+        ] } },
+      },
       select: { id: true },
-      orderBy: { createdAt: 'asc' },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       take: limit,
     });
   },
@@ -46,13 +53,6 @@ export const notificationEmailRepository = {
           },
         },
       },
-    });
-  },
-
-  cancelPendingForNotice(earlyNoticeId) {
-    return getPrisma().notificationDelivery.updateMany({
-      where: { channel: 'EMAIL', status: 'PENDING', notification: { earlyNoticeId, type: 'EARLY_NOTICE_PENDING' } },
-      data: { status: 'CANCELLED', lastError: 'Aviso resuelto antes del envío del correo provisional' },
     });
   },
 
