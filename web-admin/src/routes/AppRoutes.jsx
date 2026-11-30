@@ -34,6 +34,7 @@ import RoleRoute from './RoleRoute';
 import TeacherSubjectsView from '../views/TeacherSubjectsView';
 import EarlyNoticesView from '../views/EarlyNoticesView';
 import InstitutionCommunicationsView from '../views/InstitutionCommunicationsView';
+import MatchingActivityView from '../views/MatchingActivityView';
 
 const ProtectedRoute = ({ children }) => {
     const { token } = useContext(AuthContext);
@@ -193,6 +194,24 @@ export default function AppRoutes() {
                             </RoleRoute>
                         }
                     />
+                    <Route
+                        path="activities/matching/new"
+                        element={
+                            <RoleRoute action="subjectContent:manage">
+                                <MatchingActivityView />
+                            </RoleRoute>
+                        }
+                    />
+
+                    <Route
+                        path="activities/matching/:id/edit"
+                        element={
+                            <RoleRoute action="subjectContent:manage">
+                                 <MatchingActivityView />
+                            </RoleRoute>
+                        }
+                    />
+
 
                     <Route
                         path="institution"
