@@ -9,7 +9,7 @@ model InstitutionServiceConfig {
   smtpFromName          String?
   smtpEnabled           Boolean     @default(false)
   geminiKeyEncrypted    String?     @db.Text
-  geminiModel           String      @default("gemini-2.5-flash")
+  geminiModel           String      @default("gemini-3.5-flash-lite")
   geminiEnabled         Boolean     @default(false)
   updatedById           Int?
   updatedAt             DateTime    @updatedAt

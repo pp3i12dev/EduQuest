@@ -132,7 +132,7 @@ export async function getServicesSummary(user, requestedInstitutionId) {
     permissions: { canEdit: isSuper(user) || hasRole(user,'DIRECTOR'), canManagePush: isSuper(user) || hasRole(user, 'DIRECTOR') },
     vaultReady: secretsReady(),
     smtp: { configured: Boolean(row?.smtpUser && secretUsable(row.smtpPasswordEncrypted)), needsReconfiguration: Boolean(row?.smtpPasswordEncrypted && !secretUsable(row.smtpPasswordEncrypted)), enabled: Boolean(row?.smtpEnabled), provider: row?.smtpProvider || 'gmail', user: row?.smtpUser || '', fromName: row?.smtpFromName || '' },
-    gemini: { configured: secretUsable(row?.geminiKeyEncrypted), needsReconfiguration: Boolean(row?.geminiKeyEncrypted && !secretUsable(row.geminiKeyEncrypted)), enabled: Boolean(row?.geminiEnabled), model: row?.geminiModel || 'gemini-2.5-flash' },
+    gemini: { configured: secretUsable(row?.geminiKeyEncrypted), needsReconfiguration: Boolean(row?.geminiKeyEncrypted && !secretUsable(row.geminiKeyEncrypted)), enabled: Boolean(row?.geminiEnabled), model: row?.geminiModel || 'gemini-3.5-flash-lite' },
     push: { exists: Boolean(push?.publicKey), configured: Boolean(push?.publicKey && secretUsable(push.privateKeyEncrypted)), needsReconfiguration: Boolean(push?.publicKey && !secretUsable(push.privateKeyEncrypted)), enabled: Boolean(push?.enabled), publicKey: push?.publicKey || null, updatedAt: push?.updatedAt || null, lastGeneration: history[0] || null, history },
   };
 }
@@ -164,7 +164,7 @@ export async function updateSmtpSettings(user, requestedId, payload = {}) {
 export async function updateGeminiSettings(user, requestedId, payload = {}) {
   assertAdmin(user, { write: true });
   const institutionId = institutionScope(user, requestedId);
-  const model = String(payload.model || 'gemini-2.5-flash').trim();
+  const model = String(payload.model || 'gemini-3.5-flash-lite').trim();
   if (!models.test(model)) throw error(422, 'Nombre de modelo inválido.');
   const key = normalizeGeminiApiKey(payload.apiKey);
   const current = await getPrisma().institutionServiceConfig.findUnique({ where: { institutionId } });
