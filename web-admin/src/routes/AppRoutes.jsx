@@ -44,6 +44,8 @@ import TeacherActivityStudioView from '../views/TeacherActivityStudioView';
 import TeacherAssessmentsView from '../views/TeacherAssessmentsView';
 import EarlyNoticesView from '../views/EarlyNoticesView';
 import InstitutionCommunicationsView from '../views/InstitutionCommunicationsView';
+import ForumView from '../views/ForumView';
+import ForumThreadView from '../views/ForumThreadView';
 
 const ProtectedRoute = ({ children }) => {
     const { token } = useContext(AuthContext);
@@ -117,6 +119,14 @@ export default function AppRoutes() {
                     <Route
                         path="early-notices"
                         element={<EarlyNoticesRoute />}
+                    />
+                    <Route 
+                    path="forum"
+                    element={<ForumView />}
+                    />
+                     <Route
+                         path="forum/thread/:id" 
+                         element={<ForumThreadView />}
                     />
 
                     <Route
@@ -293,6 +303,7 @@ export default function AppRoutes() {
                     path="*"
                     element={<Navigate to="/login" replace />}
                 />
+                
             </Routes>
         </BrowserRouter>
     );

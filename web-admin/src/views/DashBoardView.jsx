@@ -25,6 +25,7 @@ import {
     ShieldCheck,
     Settings2,
     LoaderCircle,
+    MessageSquareText,
 } from 'lucide-react';
 
 import { AuthContext } from '../context/AuthContext';
@@ -84,6 +85,32 @@ const SECTIONS = {
             publicToAuthenticated: true,
             hideCount: true,
         }],
+    },
+    forum: {
+        label: 'Foro',
+        eyebrow: 'Comunidad educativa',
+        description:
+            'Consultá dudas por materia, compartí apuntes y participá con docentes y compañeros.',
+        color: 'text-indigo-400',
+        iconBackground: 'bg-indigo-500/10',
+        iconBorder: 'border-indigo-500/20',
+        hoverBorder: 'hover:border-indigo-500/40',
+        gradient: 'from-indigo-500/10 via-transparent to-transparent',
+        Icon: MessageSquareText,
+        directPath: '/dashboard/forum',
+        items: [
+            {
+                key: 'forum',
+                label: 'Abrir foro',
+                description: 'Debates y consultas por materia.',
+                color: 'text-indigo-400',
+                iconBackground: 'bg-indigo-500/10',
+                Icon: MessageSquareText,
+                path: '/dashboard/forum',
+                publicToAuthenticated: true,
+                hideCount: true,
+            },
+        ],
     },
 
     directory: {

@@ -34,6 +34,7 @@ import {
     School,
     Layers3,
     UserCog,
+    MessageSquareText,
 } from 'lucide-react';
 
 import { AuthContext } from '../context/AuthContext';
@@ -84,12 +85,13 @@ const NAVIGATION_GROUPS = [
         { to: '/dashboard?section=users', label: 'Gestión de usuarios', Icon: UsersRound,
           administratorOnly: true, actionAny: ['teacher:manage', 'student:view', 'preceptor:manage', 'selfSignup:approve', 'invitation:manage'], section: 'users' },
     ] },
-    { label: 'Comunidad', items: [
-        { to: '/dashboard/directory', label: 'Directorio de contactos', Icon: ContactRound },
-    ] },
     { label: 'Cuenta', items: [
         { to: '/dashboard/profile', label: 'Perfil', Icon: UserRound },
     ] },
+    { label: 'Comunidad', items: [
+    { to: '/dashboard/forum', label: 'Foro', Icon: MessageSquareText },
+    { to: '/dashboard/directory', label: 'Directorio de contactos', Icon: ContactRound },
+] },
 ];
 
 function getInitials(user) {
@@ -266,6 +268,7 @@ export default function DashboardLayout() {
         staff: 'Solicitudes de personal', directory: 'Directorio institucional',
         profile: 'Mi perfil',
         'service-config': 'Configuración',
+        forum: 'Foro',
     };
     const routePart = location.pathname.split('/')[2];
     const assignmentRouteTitles = {

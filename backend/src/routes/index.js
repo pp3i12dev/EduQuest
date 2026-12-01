@@ -21,6 +21,8 @@ import notificationRoutes from './notification.routes.js';
 import webPushRoutes from './webPush.routes.js';
 import serviceConfigRoutes from './serviceConfig.routes.js';
 
+import forumRoutes from './forum.routes.js';
+
 const router = Router();
 
 router.use('/direct-upload', directUploadRoutes);
@@ -46,5 +48,7 @@ router.use('/dashboard', dashboardRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/push', webPushRoutes);
 router.use('/service-config', serviceConfigRoutes);
+
+router.use('/forum', forumRoutes);
 
 export default router;
