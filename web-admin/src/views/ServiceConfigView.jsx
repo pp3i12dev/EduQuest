@@ -21,7 +21,7 @@ export default function ServiceConfigView() {
   const [institutionId, setInstitutionId] = useState(user?.institutionId || '');
   const [data, setData] = useState(null);
   const [smtp, setSmtp] = useState({ provider: 'gmail', user: '', fromName: '', password: '', enabled: false });
-  const [gemini, setGemini] = useState({ model: 'gemini-2.5-flash', apiKey: '', enabled: false });
+  const [gemini, setGemini] = useState({ model: 'gemini-3.5-flash-lite', apiKey: '', enabled: false });
   const [busy, setBusy] = useState('');
   const [message, setMessage] = useState(null);
   const [confirmInitialPush, setConfirmInitialPush] = useState(false);
@@ -102,7 +102,7 @@ export default function ServiceConfigView() {
       <section className={panel} aria-labelledby="gemini-settings-heading">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-3"><Sparkles className="text-violet-300"/><div><h2 id="gemini-settings-heading" className="text-lg font-bold">Inteligencia artificial — Gemini</h2><p className="text-xs text-slate-300">Generación asistida de borradores para docentes.</p></div></div><Status ready={data.gemini.configured} enabled={data.gemini.enabled}/></div>
         {data.gemini.needsReconfiguration && <p role="alert" className="mb-4 rounded-lg border border-amber-400/30 bg-amber-950/30 p-3 text-sm text-amber-100">La clave Gemini antigua no se puede descifrar. Pegá nuevamente tu API Key y guardá los cambios.</p>}
-        <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="gemini-model" className={label}>Modelo</label><input id="gemini-model" className={inputStyle} value={gemini.model} onChange={e => setGemini(x => ({ ...x, model: e.target.value }))} placeholder="gemini-2.5-flash" disabled={!canEdit}/></div><div><label htmlFor="gemini-secret" className={label}>Clave API</label><input id="gemini-secret" type="password" autoComplete="new-password" className={inputStyle} value={gemini.apiKey} onChange={e => setGemini(x => ({ ...x, apiKey: e.target.value }))} placeholder={data.gemini.configured ? 'Dejar vacío para conservar la actual' : 'Pegar clave API'} disabled={!canEdit}/></div></div>
+        <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="gemini-model" className={label}>Modelo</label><input id="gemini-model" className={inputStyle} value={gemini.model} onChange={e => setGemini(x => ({ ...x, model: e.target.value }))} placeholder="gemini-3.5-flash-lite" disabled={!canEdit}/></div><div><label htmlFor="gemini-secret" className={label}>Clave API</label><input id="gemini-secret" type="password" autoComplete="new-password" className={inputStyle} value={gemini.apiKey} onChange={e => setGemini(x => ({ ...x, apiKey: e.target.value }))} placeholder={data.gemini.configured ? 'Dejar vacío para conservar la actual' : 'Pegar clave API'} disabled={!canEdit}/></div></div>
         <p className="mt-2 text-xs text-slate-400">Pegá solo la clave de Gemini o la línea <code>GEMINI_API_KEY=...</code> de tu .env. EduQuest elimina comillas externas; la validez real se comprueba con «Probar conexión» después de guardar.</p>
         <label className="mt-4 flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-teal-500" checked={gemini.enabled} onChange={e => setGemini(x => ({ ...x, enabled: e.target.checked }))} disabled={!canEdit}/> Habilitar generación con IA</label>
         <p className="mt-2 text-xs text-slate-400">La prueba consulta el modelo disponible. No crea actividades ni consume una generación de preguntas.</p>

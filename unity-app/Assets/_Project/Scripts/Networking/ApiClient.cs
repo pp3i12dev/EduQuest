@@ -13,6 +13,12 @@ public class ApiClient
         this.baseUrl = baseUrl.TrimEnd('/');
         this.sessionManager = sessionManager;
     }
+    // Las instancias de EduQuest comparten la detección. Se conservan las URLs
+    // explícitas de otros clientes que puedan crearse para pruebas.
+    private Task<string> ResolveBaseUrlAsync() => baseUrl == ApiConfig.BaseUrl
+        ? ApiConfig.ResolveBaseUrlAsync()
+        : Task.FromResult(baseUrl);
+
     public Task<T> GetAsync<T>(string endpoint) => Request<T>("GET", endpoint);
     public Task<TResponse> PostAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("POST", endpoint, body);
     public Task<TResponse> PatchAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("PATCH", endpoint, body);
@@ -35,7 +41,8 @@ public class ApiClient
             }
         }
         if (!sessionManager.IsLoggedIn) throw new ApiException("Iniciá sesión para descargar el material.");
-        using (var request = UnityWebRequest.Get(baseUrl + endpoint))
+        var resolvedBaseUrl = await ResolveBaseUrlAsync();
+        using (var request = UnityWebRequest.Get(resolvedBaseUrl + endpoint))
         {
             request.timeout = 60;
             request.SetRequestHeader("Authorization", "Bearer " + sessionManager.Token);
@@ -60,7 +67,8 @@ public class ApiClient
 
     public async Task<T> Request<T>(string method, string endpoint, object body = null)
     {
-        using (var request = new UnityWebRequest(baseUrl + endpoint, method))
+        var resolvedBaseUrl = await ResolveBaseUrlAsync();
+        using (var request = new UnityWebRequest(resolvedBaseUrl + endpoint, method))
         {
             request.timeout = 25;
             request.downloadHandler = new DownloadHandlerBuffer();

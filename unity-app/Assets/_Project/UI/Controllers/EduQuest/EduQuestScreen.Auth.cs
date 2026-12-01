@@ -30,7 +30,7 @@ namespace EduQuest.Student
         {
             Click("login", () => StudentNavigation.Go("Login"));
             Click("register", () => StudentNavigation.Go("Register"));
-            Click("web-admin", () => Application.OpenURL(ApiConfig.WebAdminUrl));
+            Click("web-admin", ApiConfig.OpenWebAdmin);
         }
         private void SetupLogin()
         {
@@ -56,7 +56,7 @@ namespace EduQuest.Student
             // todavía no tenga una Scene List; para un APK sí debe incluirse.
             Click("forgot", () => StudentNavigation.Go("ForgotPassword"));
             Click("register", () => StudentNavigation.Go("Register"));
-            Click("web-admin", () => Application.OpenURL(ApiConfig.WebAdminUrl));
+            Click("web-admin", ApiConfig.OpenWebAdmin);
             Click("submit", () => Run(async () =>
             {
                 string identity = Value("identity");

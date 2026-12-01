@@ -11,6 +11,6 @@ public class WelcomeViewController : MonoBehaviour
 
         root.Q<Button>("login-button").clicked += () => SceneLoader.LoadScene("Login");
         root.Q<Button>("register-button").clicked += () => SceneLoader.LoadScene("Register");
-        root.Q<Button>("web-admin-button").clicked += () => Application.OpenURL(ApiConfig.WebAdminUrl);
+        root.Q<Button>("web-admin-button").clicked += ApiConfig.OpenWebAdmin;
     }
 }
