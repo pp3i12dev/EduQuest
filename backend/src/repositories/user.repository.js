@@ -415,6 +415,8 @@ export const updateOwnPasswordHash = ({
   });
 };
 
+<<<<<<< HEAD
+=======
 // La autorización para consultar registros por institución se realiza además
 // en la capa de servicios. Esta consulta evita que el botón histórico active
 // solicitudes públicas sin aprobación.
@@ -422,3 +424,4 @@ export const findUserByIdForInstitution = ({ id, institutionId }) => getPrisma()
   where: { id, deletedAt: null, ...(institutionId != null ? { institutionId } : {}) },
   select: { id: true, signupStatus: true },
 });
+>>>>>>> e02008ba08c3b72abd82c94bc5c76a8ad014749e

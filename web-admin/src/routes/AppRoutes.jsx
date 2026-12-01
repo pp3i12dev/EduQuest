@@ -44,6 +44,7 @@ import TeacherActivityStudioView from '../views/TeacherActivityStudioView';
 import TeacherAssessmentsView from '../views/TeacherAssessmentsView';
 import EarlyNoticesView from '../views/EarlyNoticesView';
 import InstitutionCommunicationsView from '../views/InstitutionCommunicationsView';
+import MatchingActivityView from '../views/MatchingActivityView';
 import ForumView from '../views/ForumView';
 import ForumThreadView from '../views/ForumThreadView';
 
@@ -229,6 +230,24 @@ export default function AppRoutes() {
                             </RoleRoute>
                         }
                     />
+                    <Route
+                        path="activities/matching/new"
+                        element={
+                            <RoleRoute action="subjectContent:manage">
+                                <MatchingActivityView />
+                            </RoleRoute>
+                        }
+                    />
+
+                    <Route
+                        path="activities/matching/:id/edit"
+                        element={
+                            <RoleRoute action="subjectContent:manage">
+                                 <MatchingActivityView />
+                            </RoleRoute>
+                        }
+                    />
+
 
                     <Route
                         path="my-subjects/:teacherSubjectId/studio"

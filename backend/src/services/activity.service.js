@@ -1,12 +1,14 @@
-import { findTeacherProfileByUserId } from '../repositories/teacherSubject.repository.js';
 import {
     createActivity,
     updateActivity,
     findActivityById,
     findActivitiesByTeacher,
 } from '../repositories/activity.repository.js';
+import { findTeacherProfileByUserId } from '../repositories/teacherSubject.repository.js';
+import { validateMatchingPairs } from '../utils/matchingValidators.js';
 
 const GAME_TYPE = 'true_false';
+const MATCHING = 'matching';
 
 const httpError = (status, message) => {
     const error = new Error(message);
@@ -18,6 +20,15 @@ const getTeacherProfile = async (userId) => {
     const profile = await findTeacherProfileByUserId(userId);
     if (!profile) throw httpError(403, 'El usuario no es profesor');
     return profile;
+};
+
+const getOwnActivity = async (teacherId, activityId) => {
+    const activity = await findActivityById(activityId);
+    if (!activity) throw httpError(404, 'La actividad no existe');
+    if (activity.teacherId !== teacherId) {
+        throw httpError(403, 'No tenés permiso para esta actividad');
+    }
+    return activity;
 };
 
 const cleanStatements = (content) => {
@@ -53,13 +64,19 @@ const buildData = ({ title, description, content }) => {
     };
 };
 
-const getOwnActivity = async (teacherId, activityId) => {
-    const activity = await findActivityById(activityId);
-    if (!activity) throw httpError(404, 'La actividad no existe');
-    if (activity.teacherId !== teacherId) {
-        throw httpError(403, 'No tenés permiso para esta actividad');
-    }
-    return activity;
+const buildMatchingData = ({ title, pairs }) => {
+    const cleanTitle = String(title ?? '').trim();
+    if (!cleanTitle) throw httpError(400, 'El título es obligatorio');
+    if (cleanTitle.length > 150) throw httpError(400, 'El título no puede superar 150 caracteres');
+
+    const check = validateMatchingPairs(pairs);
+    if (!check.ok) throw httpError(400, check.message);
+
+    return {
+        title: cleanTitle.normalize('NFC'),
+        gameType: MATCHING,
+        content: { pairs: check.pairs },
+    };
 };
 
 export const listMyActivities = async (user) => {
@@ -95,4 +112,25 @@ export const setActivityStatus = async (user, activityId, status) => {
         throw httpError(400, 'Estado de actividad inválido');
     if (status === 'ACTIVE') cleanStatements(activity.content);
     return updateActivity(activityId, { status });
+};
+
+const getOwnedMatching = async (user, id) => {
+    const teacher = await getTeacherProfile(user.id);
+    const activity = await getOwnActivity(teacher.id, id);
+    if (activity.gameType !== MATCHING) {
+        throw httpError(400, 'La actividad no es de tipo relacionar conceptos');
+    }
+    return activity;
+};
+
+export const createMatchingActivity = async (user, body) => {
+    const teacher = await getTeacherProfile(user.id);
+    return createActivity({ ...buildMatchingData(body ?? {}), teacherId: teacher.id });
+};
+
+export const getMatchingActivity = (user, id) => getOwnedMatching(user, id);
+
+export const updateMatchingActivity = async (user, id, body) => {
+    await getOwnedMatching(user, id);
+    return updateActivity(id, buildMatchingData(body ?? {}));
 };

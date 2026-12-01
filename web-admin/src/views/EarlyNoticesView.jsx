@@ -1,5 +1,4 @@
 import { createPortal } from 'react-dom';
-
 import { useContext, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { earlyNoticeService } from '../services/earlyNotice.service';
@@ -874,6 +873,11 @@ export default function EarlyNoticesView({
         if (deleting) setDeletingHistory(true);
         try {
             clearMessages();
+
+            await earlyNoticeService.deleteHistory(token, notice.id);
+            setActionSuccess('Aviso eliminado del historial.');
+            window.location.reload();
+
             if (action.kind === 'deactivate') {
                 await actions.deactivate.mutateAsync(action.notice.id);
                 setActionSuccess('El aviso fue desactivado correctamente.');
@@ -890,6 +894,7 @@ export default function EarlyNoticesView({
                 setActionSuccess(`${result?.deletedCount ?? action.ids.length} avisos eliminados del historial.`);
             }
             setPendingAction(null);
+
         } catch (err) {
             setPendingActionError(getErrorMessage(err, 'No se pudo completar la operación.'));
         } finally {

@@ -18,6 +18,7 @@ import invitationsRoutes from './routes/invitations.routes.js';
 import publicRoutes from './routes/public.routes.js';
 import earlyNoticeRoutes from './routes/earlyNotice.routes.js';
 import institutionCommunicationRoutes from './routes/institutionCommunication.routes.js';
+import deviceRoutes from './routes/device.routes.js';
 
 const app = express();
 
@@ -106,5 +107,6 @@ app.use('/api/student', studentRoutes);
 // Avisos Tempranos
 app.use('/api/early-notices', earlyNoticeRoutes);
 app.use('/api/institution-communications', institutionCommunicationRoutes);
+app.use('/api/devices', deviceRoutes);
 
 export default app;

@@ -38,6 +38,7 @@ export const PERMISSIONS = {
     'student:delete': ['DIRECTOR', 'PRECEPTOR'],
 
     'grade:manage': ['TEACHER'],
+    'activity:manage': ['TEACHER'],
     'subjectContent:manage': ['TEACHER', 'PRECEPTOR', 'DIRECTOR'],
     'evaluation:manage': ['TEACHER'],
     'tracking:manage': ['TEACHER'],

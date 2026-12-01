@@ -1,5 +1,10 @@
 import { getPrisma } from '../config/prisma.js';
 
+export const findTeacherProfileByUserId = (userId) => {
+    const prisma = getPrisma();
+    return prisma.teacherProfile.findUnique({ where: { userId }, select: { id: true } });
+};
+
 export const createActivity = (data) => {
     const prisma = getPrisma();
     return prisma.activity.create({ data });

@@ -10,6 +10,44 @@ const userIdFromJwt = (jwt) => {
 };
 
 export const notificationService = {
+<<<<<<< HEAD
+    // Función auxiliar interna para disparar FCM a una lista de usuarios
+    // Función auxiliar interna para disparar FCM a una lista de usuarios
+    async _sendPushToUsers(users, title, body, dataPayload = {}) {
+        try {
+            const userIds = users.map(u => u.id).filter(Boolean);
+            if (userIds.length === 0) return;
+
+            // Llamamos al repositorio en lugar de repo.prisma
+            const devices = await repo.findTokensByUserIds(userIds);
+
+            const tokens = devices.map(d => d.token);
+            if (tokens.length === 0) return;
+
+            await fcmMessaging.sendEachForMulticast({
+                tokens: tokens,
+                notification: { title, body },
+                data: {
+                    ...dataPayload,
+                    click_action: 'FLUTTER_NOTIFICATION_CLICK',
+                },
+                android: {
+                    priority: 'high',
+                    notification: {
+                        channelId: 'canal_ausencias',
+                        priority: 'max',
+                        sound: 'default',
+                        visibility: 'public',
+                    },
+                },
+            });
+        } catch (error) {
+            console.error('[FCM] Error al enviar notificaciones push:', error);
+        }
+    },
+
+=======
+>>>>>>> e02008ba08c3b72abd82c94bc5c76a8ad014749e
     async publish(notice, { event = null, revision = 1 } = {}) {
         if (!notice.isActive) return 0;
         // Cada transición genera su propio correo. No cancelar correos de etapas
