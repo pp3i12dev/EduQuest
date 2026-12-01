@@ -1,3 +1,4 @@
+import { directMode, stageFile } from './directUpload.service';
 import api from '../api/axios';
 
 export const teacherSubjectService = {
@@ -10,6 +11,11 @@ export const teacherSubjectService = {
         return data;
     },
     save: async (id, { changes, files }) => {
+        if (files.length && await directMode()) {
+            const stagedFiles=[];
+            for(const file of files) stagedFiles.push(await stageFile(id,file));
+            return (await api.put(`/teacher-subjects/${id}`,{changes,stagedFiles})).data;
+        }
         const formData = new FormData();
         files.forEach((file) => formData.append('files', file));
         formData.append('changes', JSON.stringify(changes));

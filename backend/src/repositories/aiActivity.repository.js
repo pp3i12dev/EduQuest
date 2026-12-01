@@ -1,8 +1,7 @@
-import fs from 'node:fs/promises';
+import { readFile } from '../config/storage.js';
 import path from 'node:path';
 import { getPrisma } from '../config/prisma.js';
 
-const uploadsRoot = path.resolve(process.cwd(), 'uploads');
 
 export async function getOwnedTeacherSubject(userId, teacherSubjectId) {
   return getPrisma().teacherSubject.findFirst({
@@ -25,7 +24,7 @@ export async function readOwnedPdf(assignment, documentId) {
   if (safeKey !== doc.storageKey || !/^[a-f0-9-]{36}\.pdf$/i.test(safeKey)) {
     throw Object.assign(new Error('Referencia de archivo inválida.'), { status: 400 });
   }
-  const buffer = await fs.readFile(path.join(uploadsRoot, safeKey));
+  const buffer = await readFile(safeKey);
   if (buffer.subarray(0, 5).toString('latin1') !== '%PDF-') throw Object.assign(new Error('El documento no es un PDF válido.'), { status: 400 });
   return { name: doc.name, buffer };
 }

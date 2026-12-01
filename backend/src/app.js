@@ -8,6 +8,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { timingSafeEqual } from 'node:crypto';
+import { usesR2, downloadUrl } from './config/storage.js';
+import { processPendingNotificationEmails } from './services/notificationEmail.service.js';
 import { processWebPushQueue } from './services/webPush.service.js';
 
 import apiRouter from './routes/index.js';
@@ -41,7 +43,7 @@ app.use(express.json());
 app.use((req, res, next) => {
     const changed = /^(POST|PATCH|PUT|DELETE)$/.test(req.method);
     const related = /^\/api\/(?:early-notices|institution-communications|auth\/register-student)(?:\/|$)/.test(req.path);
-    if (changed && related) {
+    if (process.env.VERCEL !== '1' && changed && related) {
         res.once('finish', () => {
             if (res.statusCode >= 200 && res.statusCode < 300)
                 void processWebPushQueue().catch(err => console.error('[EduQuest][PUSH] Post-commit:', err));
@@ -64,8 +66,8 @@ app.post('/internal/web-push/drain', async (req, res) => {
     if (!authorization.startsWith('Bearer ') || !constantTimeEqual(authorization.slice(7), secret))
         return res.sendStatus(401);
     try {
-        await processWebPushQueue();
-        return res.json({ ok: true });
+        const [, email] = await Promise.all([processWebPushQueue({strict:true}),processPendingNotificationEmails({strict:true})]);
+        return res.json({ ok: true, email });
     } catch (error) {
         console.error('[EduQuest][PUSH] Recuperacion fallida:', error);
         return res.sendStatus(503);
@@ -74,6 +76,12 @@ app.post('/internal/web-push/drain', async (req, res) => {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+app.get('/api/health',(_req,res)=>res.json({ok:true}));
+app.get('/uploads/:key',async(req,res,next)=>{
+    if(!usesR2()) return next();
+    if(!/^[a-f0-9-]{36}\.(pdf|doc|docx|png|jpe?g|webp)$/i.test(req.params.key)) return res.sendStatus(404);
+    try {res.setHeader('Cache-Control','private, no-store'); return res.redirect(302,await downloadUrl(req.params.key));} catch(error){next(error);}
+});
 app.use(
     '/uploads',
     express.static(path.resolve(__dirname, '../uploads'))

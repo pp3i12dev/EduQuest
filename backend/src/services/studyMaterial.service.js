@@ -1,13 +1,11 @@
-import fs from 'node:fs/promises';
+import { uploadFile, deleteFile, readFile, usesR2, downloadUrl } from '../config/storage.js';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { getPrisma } from '../config/prisma.js';
 import { getTeacherSubjectDetail } from './teacherSubject.service.js';
 import { findStudent } from '../repositories/student.repository.js';
 import { getExtension, hasValidSignature, isAllowedFile } from '../utils/fileValidators.js';
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
-const root = path.resolve(process.cwd(), 'private_study_materials');
 const toId = raw => {
   const n = Number(raw);
   if (!Number.isSafeInteger(n) || n <= 0) throw fail(400, 'Identificador inválido.');
@@ -48,10 +46,7 @@ export async function createForTeacher(user, body = {}, file) {
   const title = String(body.title || file.originalname).trim();
   if (!title || title.length > 150) throw fail(400, 'El título debe tener hasta 150 caracteres.');
   const published = body.isPublished === true || body.isPublished === 'true';
-  const storageKey = `${crypto.randomUUID()}${getExtension(file.originalname)}`;
-  await fs.mkdir(root, { recursive: true });
-  const filepath = path.join(root, storageKey);
-  await fs.writeFile(filepath, file.buffer, { flag: 'wx' });
+  const {storageKey} = await uploadFile(file,true);
   try {
     return await getPrisma().studyMaterial.create({
       data: { title, originalName: path.basename(file.originalname), storageKey,
@@ -60,7 +55,7 @@ export async function createForTeacher(user, body = {}, file) {
       select: publicFields,
     });
   } catch (error) {
-    await fs.rm(filepath, { force: true });
+    await deleteFile(storageKey,true).catch(()=>{});
     throw error;
   }
 }
@@ -97,7 +92,8 @@ export async function getDownload(user, rawId, audience) {
   }
   // Claves generadas por el servidor, sin rutas proporcionadas por clientes.
   if (!/^[a-f0-9-]{36}\.(pdf|doc|docx)$/.test(record.storageKey)) throw fail(500, 'Referencia de archivo inválida.');
-  const buffer = await fs.readFile(path.join(root, record.storageKey)).catch(error => {
+  if (usesR2()) return {url:await downloadUrl(record.storageKey,true,record.originalName),mimeType:record.mimeType,name:record.originalName};
+  const buffer = await readFile(record.storageKey,true).catch(error => {
     if (error.code === 'ENOENT') throw fail(404, 'El archivo ya no está disponible en el servidor.');
     throw error;
   });

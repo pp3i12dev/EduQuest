@@ -1,3 +1,4 @@
+import { usesR2, readStaged, deleteStaged } from '../config/storage.js';
 import {
     getTeacherSubjects,
     getTeacherSubjectDetail,
@@ -54,12 +55,18 @@ export const listAssignable = async (req, res) => {
 export const edit = async (req, res) => {
     try {
         const changes = parseChanges(req.body?.changes);
+        const staged = req.body?.stagedFiles ?? [];
+        if (!Array.isArray(staged) || staged.length > 10 || (staged.length && !usesR2())) return res.status(400).json({message:'Carga inválida'});
+        const files = [...(req.files ?? [])];
+        if(files.length+staged.length>10) return res.status(400).json({message:"Máximo 10 archivos"});
+        for (const meta of staged) files.push(await readStaged(req.user.id,meta));
         const result = await editTeacherSubject(
             req.user,
             parseId(req.params.id),
             changes,
-            req.files ?? []
+            files
         );
+        await Promise.allSettled(staged.map(meta=>deleteStaged(meta.key)));
         return res.json(result);
     } catch (error) {
         return handleServiceError(error, res);

@@ -197,16 +197,17 @@ async function isObsolete(db, n) {
 
 let running = false;
 let interval = null;
-export async function processWebPushQueue() {
+export async function processWebPushQueue({strict=false}={}) {
   if (running || !(await webPushConfigured())) return;
   running = true;
   const db = getPrisma();
   try {
     // Reanudar trabajos tomados por un servidor que se apagó.
     await db.webPushDelivery.updateMany({
-      where: { status: 'PROCESSING', updatedAt: { lt: new Date(Date.now() - 5 * 60_000) } },
+      where: { status: 'PROCESSING', attempts:{lt:3}, updatedAt: { lt: new Date(Date.now() - 15 * 60_000) } },
       data: { status: 'PENDING' },
     });
+    await db.webPushDelivery.updateMany({where:{status:'PROCESSING',attempts:{gte:3},updatedAt:{lt:new Date(Date.now()-15*60_000)}},data:{status:'FAILED',lastError:'Procesamiento interrumpido'}});
     const candidates = await db.webPushDelivery.findMany({
       where: { status: 'PENDING', attempts: { lt: 3 } },
       select: { id: true }, orderBy: { createdAt: 'asc' }, take: 30,
@@ -244,7 +245,7 @@ export async function processWebPushQueue() {
         console.error('[EduQuest][PUSH] Entrega fallida', id, status || error.message);
       }
     }
-  } catch (error) { console.error('[EduQuest][PUSH] Error de procesador', error); }
+  } catch (error) { console.error('[EduQuest][PUSH] Error de procesador', error); if(strict) throw error; }
   finally { running = false; }
 }
 export function startWebPushProcessor() {
