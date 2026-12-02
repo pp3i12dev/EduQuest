@@ -10,11 +10,12 @@ const userIdFromJwt = (jwt) => {
 };
 
 export const notificationService = {
-<<<<<<< HEAD
-    // Función auxiliar interna para disparar FCM a una lista de usuarios
+
     // Función auxiliar interna para disparar FCM a una lista de usuarios
     async _sendPushToUsers(users, title, body, dataPayload = {}) {
         try {
+            if (typeof fcmMessaging === 'undefined' || !fcmMessaging) return;
+
             const userIds = users.map(u => u.id).filter(Boolean);
             if (userIds.length === 0) return;
 
@@ -46,8 +47,8 @@ export const notificationService = {
         }
     },
 
-=======
->>>>>>> e02008ba08c3b72abd82c94bc5c76a8ad014749e
+
+
     async publish(notice, { event = null, revision = 1 } = {}) {
         if (!notice.isActive) return 0;
         // Cada transición genera su propio correo. No cancelar correos de etapas
