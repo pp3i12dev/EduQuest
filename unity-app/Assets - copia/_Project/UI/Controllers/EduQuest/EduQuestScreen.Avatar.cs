@@ -57,7 +57,13 @@ namespace EduQuest.Student
             if (sprite != null) element.style.backgroundImage = new StyleBackground(sprite);
             else if (tex != null) element.style.backgroundImage = new StyleBackground(tex);
             else { Debug.LogWarning("EduQuest: avatar no importado en Resources: " + key); return; }
-            element.style.backgroundSize = new BackgroundSize(element.name == "drawer-avatar" ? BackgroundSizeType.Cover : BackgroundSizeType.Contain);
+
+            element.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
+            element.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+            element.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+
+            bool compactSelector = element.ClassListContains("eq-avatar-item") || element.name == "profile-avatar-preview";
+            element.style.backgroundSize = new BackgroundSize(compactSelector ? BackgroundSizeType.Contain : BackgroundSizeType.Cover);
         }
 
         // Se invoca al abrir cada pantalla autenticada. En el Home el resultado

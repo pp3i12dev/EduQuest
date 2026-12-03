@@ -4,7 +4,17 @@ using Newtonsoft.Json.Linq;
 
 namespace EduQuest.Student
 {
-    [Serializable] public class DashboardDTO { public int points, level, coins, finishedGames, pendingActivities; public CourseInfoDTO[] courses; public string progressRule; }
+    [Serializable] public class DashboardDTO
+    {
+        // Si cambia el contrato de la API, mostrar un error, no saldos cero inventados.
+        [JsonProperty(Required = Required.Always)] public int points;
+        [JsonProperty(Required = Required.Always)] public int level;
+        [JsonProperty(Required = Required.Always)] public int coins;
+        [JsonProperty(Required = Required.Always)] public int finishedGames;
+        [JsonProperty(Required = Required.Always)] public int pendingActivities;
+        public CourseInfoDTO[] courses;
+        public string progressRule;
+    }
     [Serializable] public class CourseInfoDTO { public int id, year; public string name, shift; }
     [Serializable] public class SubjectDTO { public int id, subjectId, courseId; public string name, teacherName, courseName; }
     [Serializable] public class ActivityDTO { public int id, pointsAwarded; public string title, description, gameType, teacherName, subjectName, createdAt; public bool completed; [JsonProperty("bestScore")] public int? bestScore { get; set; } }

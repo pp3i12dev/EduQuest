@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,23 +14,41 @@ namespace EduQuest.Student
         private static readonly string[] GirlAvatars =
             { "girl_01", "girl_02", "girl_03", "girl_04", "girl_05", "girl_06", "girl_07", "girl_08", "girl_09", "girl_10" };
 
-        private static string savedAvatarId = "boy_01";
+        private static string savedAvatarId;
         private static int savedAvatarUserId = -1;
-        private string pendingAvatarId = "boy_01";
+        private static int savedAvatarSessionRevision = -1;
+        private string pendingAvatarId;
+        private bool avatarSelectionChanged, avatarSaving;
         private bool girlsVisible;
         private static int avatarRequestEpoch;
+        private static Task<AvatarDTO> pendingAvatarSave;
+        private static int pendingAvatarSaveRevision = -1;
 
         private static string SafeAvatarId(string value)
         {
             foreach (var id in BoyAvatars) if (id == value) return id;
             foreach (var id in GirlAvatars) if (id == value) return id;
-            return "boy_01";
+            return null;
         }
 
-        private static void SetCachedAvatar(int userId, string avatarId)
+        private static void SetCachedAvatar(int userId, int revision, string avatarId)
         {
             savedAvatarUserId = userId;
+            savedAvatarSessionRevision = revision;
             savedAvatarId = SafeAvatarId(avatarId);
+        }
+
+        private static string CurrentCachedAvatar()
+        {
+            var session = EduQuestRuntime.Session;
+            return session.IsStudent() && session.CurrentUser?.id == savedAvatarUserId &&
+                session.Revision == savedAvatarSessionRevision ? savedAvatarId : null;
+        }
+
+        private static bool AvatarSessionMatches(int userId, int revision)
+        {
+            var session = EduQuestRuntime.Session;
+            return session.IsStudent() && session.Revision == revision && session.CurrentUser?.id == userId;
         }
 
         private void ShowSavedAvatar()
@@ -37,10 +56,9 @@ namespace EduQuest.Student
             if (root == null) return;
             var user = EduQuestRuntime.Session.CurrentUser;
             if (user == null) return;
-            if (savedAvatarUserId != user.id) SetCachedAvatar(user.id, "boy_01");
-
-            PaintAvatar(Q<VisualElement>("avatar"), savedAvatarId);
-            PaintAvatar(Q<VisualElement>("drawer-avatar"), savedAvatarId);
+            string confirmed = CurrentCachedAvatar();
+            PaintAvatar(Q<VisualElement>("avatar"), confirmed);
+            PaintAvatar(Q<VisualElement>("drawer-avatar"), confirmed);
             // En Perfil no debe conservarse el avatar fijo predefinido.
             if (currentScene == "Profile")
                 PaintAvatar(Q<VisualElement>("profile-avatar-preview"), pendingAvatarId);
@@ -51,7 +69,10 @@ namespace EduQuest.Student
             if (element == null) return;
             // Los PNG de Unity pueden importarse como Texture2D o como Sprite.
             // No depender de que el importador permita leer la textura directamente.
-            var key = "EduQuest/Avatars/" + SafeAvatarId(avatarId);
+            element.style.backgroundImage = new StyleBackground(StyleKeyword.None);
+            string validId = SafeAvatarId(avatarId);
+            if (validId == null) return; // círculo neutro hasta recibir el avatar confirmado
+            var key = "EduQuest/Avatars/" + validId;
             var sprite = Resources.Load<Sprite>(key);
             var tex = Resources.Load<Texture2D>(key);
             if (sprite != null) element.style.backgroundImage = new StyleBackground(sprite);
@@ -70,51 +91,102 @@ namespace EduQuest.Student
         // también actualiza el avatar del menú lateral.
         private async void RefreshSavedAvatar()
         {
-            if (!EduQuestRuntime.Session.IsStudent()) return;
-            int epoch = avatarRequestEpoch;
+            var session = EduQuestRuntime.Session;
+            if (!session.IsStudent()) return;
+            int revision = session.Revision;
+            int userId = session.CurrentUser.id;
+            int epoch = ++avatarRequestEpoch;
             try
             {
-                var response = await EduQuestRuntime.Student.Avatar();
-                if (this == null || !EduQuestRuntime.Session.IsStudent() || epoch != avatarRequestEpoch) return;
-                var user = EduQuestRuntime.Session.CurrentUser;
-                if (user == null) return;
-                SetCachedAvatar(user.id, response?.avatarId);
-                ShowSavedAvatar();
-                if (currentScene == "Profile")
+                // Si se navega durante un guardado, esperar su confirmación antes de consultar.
+                var saving = pendingAvatarSaveRevision == revision ? pendingAvatarSave : null;
+                if (saving != null)
                 {
-                    pendingAvatarId = savedAvatarId;
-                    girlsVisible = pendingAvatarId.StartsWith("girl_", StringComparison.Ordinal);
+                    try { await saving; } catch (Exception) { /* consultar el valor real igualmente */ }
+                    if (this == null || !AvatarSessionMatches(userId, revision) || epoch != avatarRequestEpoch) return;
+                }
+                var response = await EduQuestRuntime.Student.Avatar();
+                if (this == null || !AvatarSessionMatches(userId, revision) || epoch != avatarRequestEpoch) return;
+                string confirmed = SafeAvatarId(response?.avatarId);
+                if (confirmed == null) throw new Exception("El servidor no devolvió un avatar válido.");
+                SetCachedAvatar(userId, revision, confirmed);
+                if (currentScene == "Profile" && !avatarSelectionChanged && !avatarSaving)
+                {
+                    pendingAvatarId = confirmed;
+                    girlsVisible = confirmed.StartsWith("girl_", StringComparison.Ordinal);
                     RenderAvatarOptions();
                 }
+                ShowSavedAvatar();
             }
             catch (Exception ex)
             {
+                if (this == null || !AvatarSessionMatches(userId, revision) || epoch != avatarRequestEpoch) return;
                 Debug.LogWarning("EduQuest: no se pudo cargar el avatar: " + ex.Message);
-                // Se usa el avatar por defecto, pero no se pierde la posibilidad
-                // de volver a intentar el guardado desde Mi perfil.
+                // No usar la imagen antigua ni seleccionar boy_01 ficticiamente.
+                // Se conserva sólo una elección previamente confirmada en esta sesión.
+                if (currentScene == "Profile" && CurrentCachedAvatar() == null && !avatarSelectionChanged)
+                    Status("No se pudo cargar tu avatar. Podés seleccionar uno o volver a abrir Perfil.");
             }
         }
 
         private void SetupAvatarPicker()
         {
-            pendingAvatarId = savedAvatarId;
-            girlsVisible = pendingAvatarId.StartsWith("girl_", StringComparison.Ordinal);
+            pendingAvatarId = CurrentCachedAvatar();
+            girlsVisible = pendingAvatarId != null && pendingAvatarId.StartsWith("girl_", StringComparison.Ordinal);
             Click("avatar-boys", () => { girlsVisible = false; RenderAvatarOptions(); });
             Click("avatar-girls", () => { girlsVisible = true; RenderAvatarOptions(); });
-            Click("save-avatar", () => Run(async () =>
-            {
-                string chosen = pendingAvatarId;
-                // Impide que una consulta anterior pise la selección recién guardada.
-                avatarRequestEpoch++;
-                var response = await EduQuestRuntime.Student.UpdateAvatar(chosen);
-                if (this == null) return;
-                var user = EduQuestRuntime.Session.CurrentUser;
-                if (user != null) SetCachedAvatar(user.id, response.avatarId);
-                ShowSavedAvatar();
-                RenderAvatarOptions();
-                Status("¡Avatar guardado! Lo vas a ver también en Inicio.", true);
-            }));
+            Click("save-avatar", SaveAvatar);
             RenderAvatarOptions();
+        }
+
+        private async void SaveAvatar()
+        {
+            string chosen = SafeAvatarId(pendingAvatarId);
+            var session = EduQuestRuntime.Session;
+            if (avatarSaving || chosen == null || !session.IsStudent()) return;
+            int revision = session.Revision;
+            int userId = session.CurrentUser.id;
+            if (pendingAvatarSaveRevision == revision && pendingAvatarSave != null && !pendingAvatarSave.IsCompleted)
+            {
+                Status("Hay un avatar guardándose. Volvé a intentar en unos instantes.");
+                return;
+            }
+            avatarSaving = true;
+            avatarRequestEpoch++; // invalida GET anteriores al guardado
+            RenderAvatarOptions();
+            Status("Guardando avatar...");
+            Task<AvatarDTO> saving = null;
+            try
+            {
+                saving = EduQuestRuntime.Student.UpdateAvatar(chosen);
+                pendingAvatarSave = saving;
+                pendingAvatarSaveRevision = revision;
+                var response = await saving;
+                if (!AvatarSessionMatches(userId, revision)) return;
+                string confirmed = SafeAvatarId(response?.avatarId);
+                if (confirmed == null) throw new Exception("El servidor no confirmó el avatar.");
+                SetCachedAvatar(userId, revision, confirmed);
+                if (this == null) return;
+                pendingAvatarId = confirmed;
+                avatarSelectionChanged = false;
+                girlsVisible = confirmed.StartsWith("girl_", StringComparison.Ordinal);
+                ShowSavedAvatar();
+                Status("¡Avatar guardado! Lo vas a ver también en Inicio.", true);
+            }
+            catch (Exception ex)
+            {
+                if (this != null && AvatarSessionMatches(userId, revision)) Status(ex.Message);
+            }
+            finally
+            {
+                if (ReferenceEquals(pendingAvatarSave, saving))
+                {
+                    pendingAvatarSave = null;
+                    pendingAvatarSaveRevision = -1;
+                }
+                avatarSaving = false;
+                if (this != null && AvatarSessionMatches(userId, revision)) RenderAvatarOptions();
+            }
         }
 
         private void RenderAvatarOptions()
@@ -128,12 +200,15 @@ namespace EduQuest.Student
                 string chosenId = id;
                 var item = new Button(() =>
                 {
+                    if (avatarSaving) return;
+                    avatarSelectionChanged = true;
                     pendingAvatarId = chosenId;
                     RenderAvatarOptions();
                 });
                 item.AddToClassList("eq-avatar-item");
                 if (pendingAvatarId == chosenId) item.AddToClassList("eq-avatar-selected");
-                item.tooltip = chosenId.Replace('_', ' ');
+                item.tooltip = (girlsVisible ? "Avatar de niña " : "Avatar de niño ") + chosenId.Substring(chosenId.Length - 2);
+                item.SetEnabled(!avatarSaving);
                 item.text = "";
                 PaintAvatar(item, chosenId);
                 grid.Add(item);
@@ -143,6 +218,7 @@ namespace EduQuest.Student
             boys?.EnableInClassList("eq-avatar-tab-active", !girlsVisible);
             girls?.EnableInClassList("eq-avatar-tab-active", girlsVisible);
             PaintAvatar(Q<VisualElement>("profile-avatar-preview"), pendingAvatarId);
+            Q<Button>("save-avatar")?.SetEnabled(!avatarSaving && SafeAvatarId(pendingAvatarId) != null);
         }
     }
 }

@@ -39,33 +39,51 @@ namespace EduQuest.Student
             Q<Label>("student-name").text = "¡Hola, " + studentName + "!";
             var drawerName = Q<Label>("drawer-name");
             if (drawerName != null) drawerName.text = studentName;
-            // No volver a dibujar el avatar genérico en Inicio.
-            // ShowSavedAvatar() pinta siempre la elección de la cuenta actual.
             var avatar = Q<VisualElement>("avatar");
-            ShowSavedAvatar();
             Click("edit-profile", () => StudentNavigation.Go("Profile"));
             // Tocar la foto desde Inicio abre la selección del perfil.
             if (avatar != null) avatar.RegisterCallback<ClickEvent>(_ => StudentNavigation.Go("Profile"));
-            Run(async () =>
+        }
+
+        private async void RefreshDashboard()
+        {
+            var session = EduQuestRuntime.Session;
+            int revision = session.Revision;
+            int userId = session.CurrentUser.id;
+            bool IsCurrent() => this != null && session.IsStudent() && session.Revision == revision && session.CurrentUser?.id == userId;
+            try
             {
                 var data = await EduQuestRuntime.Student.Dashboard();
-                if (this == null) return;
-                Q<Label>("level").text = "Nivel " + data.level;
+                if (!IsCurrent()) return;
+                if (data == null || data.level < 1 || data.points < 0 || data.coins < 0)
+                    throw new Exception("El servidor no devolvió un estado de progreso válido.");
+                var level = Q<Label>("level");
+                if (level != null) level.text = "Nivel " + data.level;
                 var drawerLevel = Q<Label>("drawer-level");
                 if (drawerLevel != null) drawerLevel.text = "Nivel " + data.level;
                 var bar = Q<VisualElement>("progress-fill");
                 if (bar != null)
-                {
-                    // Regla temporal actual del backend: un nivel por cada 500 puntos.
-                    // El nivel mostrado siempre viene de Prisma, no se recalcula aquí.
-                    float fraction = Mathf.Clamp01((data.points % 500) / 500f);
-                    bar.style.width = Length.Percent(Mathf.Max(6f, fraction * 100f));
-                }
-                Q<Label>("points").text = data.points.ToString("N0");
-                Q<Label>("coins").text = data.coins.ToString("N0");
-                Q<Label>("progress").text = $"{data.pendingActivities} actividades pendientes  ·  {data.finishedGames} partidas completadas" +
-                    (data.courses != null && data.courses.Length > 0 ? "  ·  " + string.Join(", ", data.courses.Select(x => x.name)) : "  ·  Sin curso del año actual");
-            });
+                    bar.style.width = Length.Percent(Mathf.Clamp01((data.points % 500) / 500f) * 100f);
+                var points = Q<Label>("points");
+                if (points != null) points.text = data.points.ToString("N0");
+                var coins = Q<Label>("coins");
+                if (coins != null) coins.text = data.coins.ToString("N0");
+                var topPoints = Q<Label>("top-points");
+                if (topPoints != null) topPoints.text = data.points.ToString("N0");
+                var progress = Q<Label>("progress");
+                if (progress != null)
+                    progress.text = $"{data.pendingActivities} actividades pendientes  ·  {data.finishedGames} partidas completadas" +
+                        (data.courses != null && data.courses.Length > 0 ? "  ·  " + string.Join(", ", data.courses.Select(x => x.name)) : "  ·  Sin curso del año actual");
+            }
+            catch (Exception ex)
+            {
+                if (!IsCurrent()) return;
+                // Nunca convertir un error de red o de contrato en saldo cero.
+                var progress = Q<Label>("progress");
+                if (progress != null) progress.text = "No se pudo cargar tu progreso. Volvé a Inicio para reintentar.";
+                if (currentScene == "Home") Status("No se pudo consultar tu progreso. Verificá la conexión.");
+                Debug.LogWarning("EduQuest: no se pudo cargar el progreso: " + ex.Message);
+            }
         }
         private void ApplyIcon(string elementName, string resourceName)
         {

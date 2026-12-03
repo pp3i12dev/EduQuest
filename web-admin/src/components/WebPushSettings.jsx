@@ -1,4 +1,5 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BellRing, BellOff, LoaderCircle, Send } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import {
@@ -6,6 +7,30 @@ import {
   currentPushStatus, pushSupport, testWebPush,
   rememberPushPreference, restorePreferredPush,
 } from '../services/webPush';
+
+// El panel se ancla a la campana, pero nunca excede el viewport visible.
+// El portal evita que el backdrop-filter del encabezado sticky cambie el
+// bloque de referencia del posicionamiento fixed.
+function getCompactPanelPosition(anchor, viewport, layoutHeight) {
+  const margin = 12;
+  const gap = 8;
+  const width = Math.max(0, Math.min(390, viewport.width - 2 * margin));
+  const minLeft = viewport.left + margin;
+  const maxLeft = viewport.left + viewport.width - margin - width;
+  const left = Math.max(minLeft, Math.min(anchor.right - width, maxLeft));
+  const viewportBottom = viewport.top + viewport.height;
+  const belowTop = Math.max(viewport.top + margin, anchor.bottom + gap);
+  const aboveBottom = Math.min(viewportBottom - margin, anchor.top - gap);
+  const below = Math.max(0, viewportBottom - margin - belowTop);
+  const above = Math.max(0, aboveBottom - viewport.top - margin);
+  const placeAbove = below < 260 && above > below;
+  return {
+    width,
+    left,
+    maxHeight: placeAbove ? above : below,
+    ...(placeAbove ? { bottom: layoutHeight - aboveBottom } : { top: belowTop }),
+  };
+}
 
 export default function WebPushSettings({ compact = false }) {
   const { token, user } = useContext(AuthContext);
@@ -17,6 +42,51 @@ export default function WebPushSettings({ compact = false }) {
   const [feedback, setFeedback] = useState('');
   const [open, setOpen] = useState(false);
   const capability = pushSupport();
+  const triggerRef = useRef(null);
+  const panelId = useId();
+  const [panelPosition, setPanelPosition] = useState(null);
+
+  useLayoutEffect(() => {
+    if (!compact || !open) return undefined;
+    function updatePosition() {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const visual = window.visualViewport;
+      const viewport = visual ? {
+        left: visual.offsetLeft, top: visual.offsetTop,
+        width: visual.width, height: visual.height,
+      } : {
+        left: 0, top: 0,
+        width: document.documentElement.clientWidth, height: window.innerHeight,
+      };
+      setPanelPosition(getCompactPanelPosition(
+        trigger.getBoundingClientRect(), viewport, window.innerHeight,
+      ));
+    }
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+    updatePosition();
+    const visual = window.visualViewport;
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, { passive: true });
+    visual?.addEventListener('resize', updatePosition);
+    visual?.addEventListener('scroll', updatePosition);
+    document.addEventListener('keydown', handleEscape);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updatePosition) : null;
+    if (triggerRef.current) observer?.observe(triggerRef.current);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition);
+      visual?.removeEventListener('resize', updatePosition);
+      visual?.removeEventListener('scroll', updatePosition);
+      document.removeEventListener('keydown', handleEscape);
+      observer?.disconnect();
+    };
+  }, [compact, open]);
 
   useEffect(() => {
     if (!token || userId === null || userId === undefined) return undefined;
@@ -94,10 +164,10 @@ export default function WebPushSettings({ compact = false }) {
   }
 
   const settingsPanel = (
-    <section className="rounded-2xl border border-sky-400/30 bg-slate-900/95 p-4 text-white shadow-lg sm:p-5">
+    <section className="min-w-0 break-words rounded-2xl border border-sky-400/30 bg-slate-900/95 p-4 text-white shadow-lg sm:p-5">
       <div className="flex items-center gap-3">
         <BellRing className="shrink-0 text-sky-400" size={24} />
-        <div>
+        <div className="min-w-0">
           <h2 className="text-lg font-bold">Notificaciones en este dispositivo</h2>
           <p className="text-sm text-slate-300">Avisos institucionales y ausencias, incluso con EduQuest cerrado.</p>
         </div>
@@ -112,16 +182,16 @@ export default function WebPushSettings({ compact = false }) {
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={handleActivate}
           disabled={loading || busy || enabled || !capability.ok || !prepared}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50">
+          className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50">
           {busy ? <LoaderCircle size={17} className="animate-spin" /> : <BellRing size={17}/>} {enabled ? 'Notificaciones activadas' : 'Activar notificaciones'}
         </button>
         {enabled && <>
           <button type="button" onClick={handleTest} disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl border border-sky-500/50 px-4 py-2.5 text-sm font-semibold hover:bg-sky-500/20 disabled:opacity-50">
+            className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-xl border border-sky-500/50 px-4 py-2.5 text-sm font-semibold hover:bg-sky-500/20 disabled:opacity-50">
             <Send size={16}/> Enviar prueba
           </button>
           <button type="button" onClick={handleDeactivate} disabled={busy}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-500 px-4 py-2.5 text-sm hover:bg-slate-700 disabled:opacity-50">
+            className="inline-flex max-w-full items-center gap-2 whitespace-normal rounded-xl border border-slate-500 px-4 py-2.5 text-sm hover:bg-slate-700 disabled:opacity-50">
             <BellOff size={17}/> Desactivar aquí
           </button>
         </>}
@@ -131,16 +201,22 @@ export default function WebPushSettings({ compact = false }) {
   if (!compact) return settingsPanel;
   return (
     <div className="relative shrink-0">
-      <button type="button" onClick={() => setOpen(v => !v)} title="Notificaciones de EduQuest" aria-expanded={open}
+      <button ref={triggerRef} type="button" onClick={() => setOpen(v => !v)} title="Notificaciones de EduQuest" aria-expanded={open} aria-controls={open ? panelId : undefined}
         className={`relative flex min-h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-xs font-bold hover:bg-sky-500/15 ${enabled ? 'border-emerald-500/40 text-emerald-300' : 'border-sky-500/40 text-sky-200'}`}>
         {enabled ? <BellRing size={18} /> : <BellOff size={18} />}
         <span className="sr-only">Administrar notificaciones</span>
       </button>
-      {open && <div className="absolute right-0 top-full z-50 mt-2 w-[min(90vw,390px)]">
-        {settingsPanel}
-        <button type="button" onClick={() => setOpen(false)}
-          className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 hover:bg-slate-800">Cerrar</button>
-      </div>}
+      {open && panelPosition && createPortal(
+        <div id={panelId} role="region" aria-label="Configuración de notificaciones"
+          className="eduquest-campus fixed z-50 flex min-w-0 flex-col text-white"
+          style={panelPosition}>
+          <div className="min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-2xl">
+            {settingsPanel}
+          </div>
+          <button type="button" onClick={() => { setOpen(false); triggerRef.current?.focus(); }}
+            className="mt-1 w-full shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 hover:bg-slate-800">Cerrar</button>
+        </div>, document.body,
+      )}
     </div>
   );
 }

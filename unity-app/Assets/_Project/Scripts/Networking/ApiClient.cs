@@ -67,7 +67,11 @@ public class ApiClient
 
     public async Task<T> Request<T>(string method, string endpoint, object body = null)
     {
+        int sessionRevision = sessionManager.Revision;
+        string requestToken = sessionManager.Token;
         var resolvedBaseUrl = await ResolveBaseUrlAsync();
+        if (sessionRevision != sessionManager.Revision)
+            throw new ApiException("La sesión cambió. Volvé a intentar la operación.");
         using (var request = new UnityWebRequest(resolvedBaseUrl + endpoint, method))
         {
             request.timeout = 25;
@@ -77,10 +81,12 @@ public class ApiClient
                 request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(body)));
                 request.SetRequestHeader("Content-Type", "application/json");
             }
-            if (sessionManager.IsLoggedIn)
-                request.SetRequestHeader("Authorization", "Bearer " + sessionManager.Token);
+            if (!string.IsNullOrWhiteSpace(requestToken))
+                request.SetRequestHeader("Authorization", "Bearer " + requestToken);
             var operation = request.SendWebRequest();
             while (!operation.isDone) await Task.Yield();
+            if (sessionRevision != sessionManager.Revision)
+                throw new ApiException("La sesión cambió. Volvé a intentar la operación.");
             if (request.result != UnityWebRequest.Result.Success)
             {
                 string msg = request.responseCode == 0 ? "No se pudo conectar con la API. Verificá el servidor y la URL." : "La operación falló";

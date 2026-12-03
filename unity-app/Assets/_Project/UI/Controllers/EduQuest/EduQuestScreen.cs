@@ -82,6 +82,12 @@ namespace EduQuest.Student
             }
             SetupGlobalAudio();
             BindSidebar();
+            if (EduQuestRuntime.Session.IsStudent())
+            {
+                var drawerName = Q<Label>("drawer-name");
+                if (drawerName != null) drawerName.text = FullName(EduQuestRuntime.Session.CurrentUser);
+                ShowSavedAvatar();
+            }
             switch (currentScene)
             {
                 case "Welcome": SetupWelcome(); break;
@@ -99,8 +105,14 @@ namespace EduQuest.Student
                 case "Result": SetupResult(); break;
                 default: Status("Vista desconocida: " + currentScene); break;
             }
-            // Luego de inicializar la vista, consulta el avatar de esta cuenta.
-            if (EduQuestRuntime.Session.IsStudent()) { ShowSavedAvatar(); RefreshSavedAvatar(); }
+            // Sólo las vistas que contienen estos indicadores consultan el estado real.
+            if (EduQuestRuntime.Session.IsStudent())
+            {
+                if (Q<VisualElement>("avatar") != null || Q<VisualElement>("drawer-avatar") != null || currentScene == "Profile")
+                    RefreshSavedAvatar();
+                if (Q<Label>("points") != null || Q<Label>("top-points") != null || Q<Label>("drawer-level") != null)
+                    RefreshDashboard();
+            }
         }
         private void Update()
         {
@@ -127,7 +139,6 @@ namespace EduQuest.Student
             PaintClass("art-book", "BookIllustration");
             PaintClass("art-gamepad", "GamepadIllustration");
             PaintClass("art-profile", "NavProfile");
-            PaintClass("art-avatar", "Avatar");
             PaintClass("art-mail", "MailIllustration");
             PaintClass("art-menu", "MenuIllustration");
             PaintClass("art-navhome", "NavHome");
@@ -188,8 +199,6 @@ namespace EduQuest.Student
                 {
                     triedLoad = true;
                     resourceExists = TryLoadArt(resourceName, out background);
-                    if (!resourceExists && resourceName == "Avatar")
-                        resourceExists = TryLoadArt("AvatarIllustration", out background);
                 }
                 if (!resourceExists) return;
 

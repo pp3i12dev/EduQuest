@@ -43,6 +43,7 @@ namespace EduQuest.Student
             var togglePassword = Q<Button>("toggle-password");
             if (passwordField != null && togglePassword != null)
             {
+                AlignPasswordEye(passwordField, togglePassword);
                 togglePassword.clicked += () =>
                 {
                     bool show = passwordField.isPasswordField;
@@ -78,6 +79,37 @@ namespace EduQuest.Student
                 StudentNavigation.Go("Home");
             }));
         }
+        // Se centra respecto del input real, no respecto de la altura de su contenedor.
+        // Se recalcula al variar la geometría (resolución, teclado, escala o rotación).
+        private void AlignPasswordEye(TextField field, Button eye)
+        {
+            var shell = Q<VisualElement>("password-shell");
+            var input = field.Q<VisualElement>(className: "unity-base-field__input");
+            if (shell == null || input == null) return;
+            var icon = eye.Q<VisualElement>("password-eye-icon");
+            if (icon != null) icon.pickingMode = PickingMode.Ignore;
+            void Align()
+            {
+                if (shell.panel == null || input.panel == null) return;
+                var bounds = input.worldBound;
+                if (bounds.width <= 0 || bounds.height <= 0 || float.IsNaN(bounds.height)) return;
+                var anchor = shell.WorldToLocal(new Vector2(bounds.xMax, bounds.center.y));
+                float height = eye.resolvedStyle.height;
+                if (float.IsNaN(height) || height <= 0) height = 36f;
+                float top = anchor.y - height * 0.5f;
+                float right = shell.layout.width - anchor.x + 6f;
+                if (float.IsNaN(top) || float.IsNaN(right)) return;
+                if (float.IsNaN(eye.resolvedStyle.top) || Mathf.Abs(eye.resolvedStyle.top - top) > 0.1f)
+                    eye.style.top = top;
+                if (float.IsNaN(eye.resolvedStyle.right) || Mathf.Abs(eye.resolvedStyle.right - right) > 0.1f)
+                    eye.style.right = right;
+            }
+            input.RegisterCallback<GeometryChangedEvent>(_ => Align());
+            shell.RegisterCallback<GeometryChangedEvent>(_ => Align());
+            eye.RegisterCallback<GeometryChangedEvent>(_ => Align());
+            eye.schedule.Execute(Align);
+        }
+
         private void SetupForgotPassword()
         {
             Click("back", () => StudentNavigation.Go("Login"));

@@ -218,7 +218,7 @@
 .eq-theme .hero-role { color: rgb(68,51,150); font-size: 13px; margin-bottom: 2px; }
 .eq-theme .level-text { color: rgb(44,27,119); font-size: 19px; -unity-font-style: bold; margin-bottom: 10px; }
 .eq-theme .level-track { height: 15px; width: 100%; border-radius: 10px; background-color: rgb(224,222,238); overflow: hidden; }
-.eq-theme .level-fill { height: 15px; width: 33%; border-radius: 10px; background-color: rgb(255,169,19); }
+.eq-theme .level-fill { height: 15px; width: 0%; border-radius: 10px; background-color: rgb(255,169,19); }
 .eq-theme .game-tiles { width: 100%; flex-grow: 0; }
 .eq-theme .tile-row { flex-direction: row; justify-content: space-between; margin-bottom: 13px; }
 .eq-theme .home-tile { width: 48.5%; min-width: 0; height: 185px; flex-grow: 0; margin: 0; padding: 12px 6px 11px 6px; background-color: rgb(255,212,67); border-width: 1px; border-color: rgb(255,251,158); border-radius: 28px; align-items: center; justify-content: center; flex-direction: column; }
@@ -371,7 +371,7 @@
 .eq-theme .hero-name { font-size: 18px; margin-bottom: 6px; }
 .eq-theme .level-text { font-size: 18px; margin-bottom: 12px; }
 .eq-theme .level-track { height: 16px; border-radius: 10px; }
-.eq-theme .level-fill { height: 16px; width: 70%; background-color: rgb(255,161,13); }
+.eq-theme .level-fill { height: 16px; width: 0%; background-color: rgb(255,161,13); }
 .eq-theme .game-tiles { margin-top: 2px; }
 .eq-theme .home-tile { height: 172px; border-radius: 22px; }
 .eq-theme .tile-icon { width: 84px; height: 74px; }
@@ -796,7 +796,6 @@
 .eq-theme .settings-heading-row { flex-direction: row; align-items: center; margin-bottom: 6px; }
 .eq-theme .settings-heading-icon { width: 34px; min-width: 34px; height: 34px; margin-right: 12px; -unity-background-scale-mode: scale-to-fit; -unity-background-image-tint-color: rgb(81,42,164); }
 .eq-theme .settings-back-top { height: 45px; min-height: 45px; border-radius: 14px; background-color: rgb(255,196,44); color: rgb(50,31,112); -unity-font-style: bold; border-width: 0; }
-.eq-theme .password-eye-button { position: absolute; top: 6px; right: 9px; width: 43px; height: 43px; min-width: 43px; min-height: 43px; border-width: 0; border-radius: 12px; padding: 8px; background-color: rgba(232,223,252,0.7); -unity-background-scale-mode: scale-to-fit; }
 .eq-theme .password-eye-button:hover { background-color: rgb(255,231,166); }
 .eq-theme .password-eye-button.is-visible { background-color: rgb(255,220,133); }
 
@@ -1540,17 +1539,6 @@
 .eq-theme .field-shell {
     overflow: visible;
 }
-.eq-theme .password-eye-button {
-    top: 50%;
-    margin-top: -20px;
-    right: 10px;
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 6px;
-    border-radius: 14px;
-}
 .eq-theme .home-menu-layer .sidebar {
     align-items: stretch;
     padding-left: 10px;
@@ -1576,4 +1564,28 @@
     flex-grow: 1;
     width: auto;
     -unity-text-align: middle-left;
+}
+
+
+/* V5 — Indicadores sin datos ficticios y ojo centrado sobre el input real. */
+.eq-theme .level-fill { width: 0%; }
+/* V7: correo y contraseña usan exactamente las mismas reglas de altura,
+   márgenes y flex. Solo se reserva espacio horizontal para el ojo. */
+.eq-theme.login-screen .password-inline > .unity-base-field__input {
+    padding-right: 48px;
+}
+.eq-theme.login-screen .password-eye-button {
+    position: absolute; top: 10px; right: 6px;
+    width: 36px; height: 36px; min-width: 36px; min-height: 36px;
+    margin: 0; padding: 0; border-width: 0; border-radius: 12px;
+    background-color: rgba(232,223,252,0.7);
+    flex-direction: row; align-items: center; justify-content: center;
+}
+.eq-theme.login-screen .password-eye-button:hover { background-color: rgb(255,231,166); }
+.eq-theme.login-screen .password-eye-button.is-visible { background-color: rgb(255,220,133); }
+.eq-theme.login-screen .password-eye-icon {
+    width: 28px; height: 28px; min-width: 28px; min-height: 28px;
+    flex-shrink: 0; margin: 0; padding: 0;
+    background-position: center center; background-repeat: no-repeat;
+    -unity-background-scale-mode: scale-to-fit;
 }

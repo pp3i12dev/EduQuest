@@ -3,8 +3,8 @@
   <ui:VisualElement class="screen eq-theme home-mobile"><ui:VisualElement class="layout">
 <ui:ScrollView name="home-scroll" class="main-scroll eq-scroll"><ui:VisualElement class="content home-content">
 <ui:VisualElement class="home-topbar"><ui:Button name="home-menu" class="home-menu art-menu" tooltip="Abrir menú" /><ui:VisualElement class="logo-group small"><ui:VisualElement class="logo-star art-star" /><ui:VisualElement class="logo-text art-logo" /></ui:VisualElement>
-<ui:VisualElement class="home-top-stats"><ui:VisualElement class="top-stat"><ui:VisualElement class="stat-symbol art-star" /><ui:Label name="points" text="1200" class="top-stat-value" /></ui:VisualElement><ui:VisualElement class="top-stat"><ui:VisualElement class="stat-symbol art-coin" /><ui:Label name="coins" text="340" class="top-stat-value" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
-<ui:VisualElement class="student-card home-student-card"><ui:VisualElement name="avatar" class="avatar hero-avatar art-avatar" /><ui:VisualElement class="hero-info"><ui:Label name="student-name" text="¡Hola, Estudiante!" class="hero-name" /><ui:Label text="Estudiante" class="hero-role" /><ui:Label name="level" text="Nivel 5" class="level-text" /><ui:VisualElement class="level-track"><ui:VisualElement name="progress-fill" class="level-fill" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+<ui:VisualElement class="home-top-stats"><ui:VisualElement class="top-stat"><ui:VisualElement class="stat-symbol art-star" /><ui:Label name="points" text="—" class="top-stat-value" /></ui:VisualElement><ui:VisualElement class="top-stat"><ui:VisualElement class="stat-symbol art-coin" /><ui:Label name="coins" text="—" class="top-stat-value" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+<ui:VisualElement class="student-card home-student-card"><ui:VisualElement name="avatar" class="avatar hero-avatar" /><ui:VisualElement class="hero-info"><ui:Label name="student-name" text="¡Hola, Estudiante!" class="hero-name" /><ui:Label text="Estudiante" class="hero-role" /><ui:Label name="level" text="Nivel —" class="level-text" /><ui:VisualElement class="level-track"><ui:VisualElement name="progress-fill" class="level-fill" style="width: 0%;" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
 <ui:VisualElement class="game-tiles"><ui:VisualElement class="tile-row">
 <ui:Button name="go-practice" class="home-tile"><ui:VisualElement class="tile-icon art-gamepad" /><ui:Label text="Jugar" class="tile-title" /><ui:Label text="Practica y aprende" class="tile-subtitle" /></ui:Button>
 <ui:Button name="go-subjects" class="home-tile"><ui:VisualElement class="tile-icon art-book" /><ui:Label text="Materias" class="tile-title" /><ui:Label text="Explora tus cursos" class="tile-subtitle" /></ui:Button>
@@ -18,9 +18,9 @@
 </ui:VisualElement></ui:ScrollView><ui:Button name="home-settings" class="home-settings-floating art-settings-gear" tooltip="Configuración de audio" /><ui:VisualElement name="home-menu-layer" class="home-menu-layer"><ui:VisualElement name="menu-backdrop" class="home-menu-backdrop" />
  <ui:VisualElement class="sidebar">
   <ui:VisualElement class="drawer-head"><ui:Button name="close-menu" class="drawer-close" text="X" />
-    <ui:VisualElement name="drawer-avatar" class="drawer-avatar art-avatar" />
+    <ui:VisualElement name="drawer-avatar" class="drawer-avatar" />
     <ui:Label name="drawer-name" text="Estudiante" class="drawer-name" />
-    <ui:Label name="drawer-level" text="Nivel 5" class="drawer-level" />
+    <ui:Label name="drawer-level" text="Nivel —" class="drawer-level" />
   </ui:VisualElement>
   <ui:Button name="nav-home" class="nav nav-active"><ui:VisualElement class="drawer-nav-icon art-navhome" /><ui:Label text="Inicio" class="drawer-nav-label" /></ui:Button>
   <ui:Button name="nav-practice" class="nav"><ui:VisualElement class="drawer-nav-icon art-navplay" /><ui:Label text="Jugar (Práctica)" class="drawer-nav-label" /></ui:Button>
