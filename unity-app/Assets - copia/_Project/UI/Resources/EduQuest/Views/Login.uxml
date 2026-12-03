@@ -19,6 +19,7 @@
             <ui:Button name="toggle-password" class="field-eye password-eye-button art-icon-eye" tooltip="Mostrar contraseña" />
           </ui:VisualElement>
           <ui:Button name="forgot" text="¿Olvidaste tu contraseña?" class="link-button forgot-link" />
+          <ui:Button name="resend-login" text="Reenviar correo de verificación" class="outline-button" />
           <ui:Button name="submit" text="Iniciar sesión" class="primary auth-submit" />
           <ui:VisualElement class="separator-row">
             <ui:VisualElement class="separator-line" />
@@ -27,11 +28,11 @@
           </ui:VisualElement>
           <ui:Button name="register" class="outline-button icon-outline-button">
             <ui:VisualElement class="btn-inline-icon art-icon-userplus" />
-            <ui:Label text="Registrarse como alumno" class="btn-inline-label" />
+            <ui:Label text="Registrarse como estudiante" class="btn-inline-label" />
           </ui:Button>
           <ui:Button name="web-admin" class="outline-button icon-outline-button">
             <ui:VisualElement class="btn-inline-icon art-icon-desktop" />
-            <ui:Label text="Ir al Web Admin" class="btn-inline-label" />
+            <ui:Label text="Ir a EduWeb" class="btn-inline-label" />
           </ui:Button>
           <ui:Button name="back" text="Volver a bienvenida" class="assistive-hidden" />
         </ui:VisualElement>

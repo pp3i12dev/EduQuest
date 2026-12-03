@@ -116,12 +116,14 @@ namespace EduQuest.Student
             if (screen != null && backdrop != null)
             {
                 screen.style.backgroundImage = new StyleBackground(backdrop);
-                screen.style.unityBackgroundScaleMode = ScaleMode.ScaleAndCrop;
+                screen.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
             }
             PaintClass("art-logo", "Logo");
             PaintClass("art-star", "AchievementStar");
             PaintClass("art-coin", "CoinIllustration");
             PaintClass("art-trophy", "TrophyIllustration");
+            PaintClass("art-forum", "ForumIllustration");
+            PaintClass("art-navforum", "NavForumWhite");
             PaintClass("art-book", "BookIllustration");
             PaintClass("art-gamepad", "GamepadIllustration");
             PaintClass("art-profile", "NavProfile");
@@ -192,7 +194,9 @@ namespace EduQuest.Student
                 if (!resourceExists) return;
 
                 element.style.backgroundImage = background;
-                element.style.unityBackgroundScaleMode = stretch ? ScaleMode.StretchToFill : ScaleMode.ScaleToFit;
+                element.style.backgroundSize = stretch
+                    ? new BackgroundSize(new Length(100, LengthUnit.Percent), new Length(100, LengthUnit.Percent))
+                    : new BackgroundSize(BackgroundSizeType.Contain);
                 if (stretch) element.style.backgroundColor = Color.clear;
             });
 
@@ -209,6 +213,17 @@ namespace EduQuest.Student
                 if (screen != null) screen.EnableInClassList("menu-open", !screen.ClassListContains("menu-open"));
             });
             Click("close-menu", () => screen?.RemoveFromClassList("menu-open"));
+            var drawer = root.Q<VisualElement>(className: "sidebar");
+            if (drawer != null && root.Q<VisualElement>("home-menu-layer") != null)
+            {
+                var children = drawer.Children().ToList();
+                var scroll = new ScrollView(ScrollViewMode.Vertical);
+                scroll.style.flexGrow = 1;
+                scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+                scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+                drawer.Add(scroll);
+                foreach (var child in children) scroll.Add(child);
+            }
             var curtain = Q<VisualElement>("menu-backdrop");
             if (curtain != null) curtain.RegisterCallback<ClickEvent>(_ => screen?.RemoveFromClassList("menu-open"));
             Click("nav-home", () => StudentNavigation.Go("Home"));
@@ -216,7 +231,8 @@ namespace EduQuest.Student
             Click("nav-practice", () => StudentNavigation.Go("Practice"));
             Click("nav-history", () => StudentNavigation.Go("History"));
             Click("nav-profile", () => StudentNavigation.Go("Profile"));
-            Click("nav-settings", () => StudentNavigation.Go("Settings"));
+            Click("nav-forum", OpenForum);
+            Click("nav-settings", OpenSettings);
             Click("nav-help", () => Status("Ayuda estará disponible próximamente.", true));
             Click("nav-logout", () =>
             {
@@ -233,16 +249,66 @@ namespace EduQuest.Student
                 "Settings" => "nav-settings",
                 _ => "nav-home"
             };
-            foreach (var name in new[] { "nav-home", "nav-practice", "nav-subjects", "nav-history", "nav-profile", "nav-settings", "nav-help" })
+            foreach (var name in new[] { "nav-home", "nav-practice", "nav-subjects", "nav-history", "nav-profile", "nav-forum", "nav-settings", "nav-help" })
             {
                 var btn = root.Q<Button>(name);
                 if (btn != null) btn.EnableInClassList("nav-active", name == activeName);
             }
         }
+        private bool forumOpening;
+        private sealed class ForumAccessResponse { public string code; }
+
+        private async void OpenForum()
+        {
+            if (forumOpening) return;
+            if (!EduQuestRuntime.Session.IsLoggedIn || !EduQuestRuntime.Session.IsStudent())
+            {
+                Status("Iniciá sesión como estudiante para abrir el foro.");
+                return;
+            }
+            forumOpening = true;
+            var tile = Q<Button>("go-forum");
+            var nav = Q<Button>("nav-forum");
+            tile?.SetEnabled(false);
+            nav?.SetEnabled(false);
+            root.Q<VisualElement>(className: "screen")?.RemoveFromClassList("menu-open");
+            Status("Abriendo el foro...");
+            string sessionToken = EduQuestRuntime.Session.Token;
+            try
+            {
+                await ApiConfig.ResolveBaseUrlAsync();
+                var result = await EduQuestRuntime.Api.PostAsync<object, ForumAccessResponse>("/auth/forum-access", new { });
+                if (this == null || sessionToken != EduQuestRuntime.Session.Token) return;
+                if (result == null || string.IsNullOrWhiteSpace(result.code))
+                    throw new ApiException("No se pudo preparar el acceso al foro.");
+                // Solo se transfiere un código efímero; el JWT nunca se pone en la URL.
+                Application.OpenURL(ApiConfig.ForumAccessUrl + "#codigo=" + Uri.EscapeDataString(result.code));
+                Status("");
+            }
+            catch (ApiException ex)
+            {
+                if (this != null) Status(ex.Message);
+            }
+            catch (Exception)
+            {
+                if (this != null) Status("No se pudo abrir el foro. Intentá nuevamente.");
+            }
+            finally
+            {
+                forumOpening = false;
+                if (this != null) { tile?.SetEnabled(true); nav?.SetEnabled(true); }
+            }
+        }
+
         private void Click(string name, Action callback)
         {
             var button = root.Q<Button>(name);
-            if (button != null) button.clicked += callback;
+            if (button != null)
+            {
+                // El icono y el texto son decoración: todo el botón recibe el toque.
+                button.Query<VisualElement>().ForEach(child => { if (child != button) child.pickingMode = PickingMode.Ignore; });
+                button.clicked += callback;
+            }
         }
         private T Q<T>(string name) where T : VisualElement => root.Q<T>(name);
         private string Value(string name) => Q<TextField>(name)?.value?.Trim() ?? "";

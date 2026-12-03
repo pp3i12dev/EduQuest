@@ -21,7 +21,7 @@ namespace EduQuest.Student
         public float grade;
         public bool canHide, canDelete, studentHidden, reviewAvailable;
         public string deleteBlockedReason;
-        public int? earnedPoints;
+        [JsonProperty("earnedPoints")] public int? earnedPoints { get; set; }
         public string studentName, activityTitle, subjectName, courseName, unitName, topicName, completedAt;
     }
     [Serializable] public class ReviewAnswerDTO
@@ -44,7 +44,9 @@ namespace EduQuest.Student
     {
         public int courseId, academicYear, totalActivities;
         public string courseName, subjectName, mode, activityName, policy;
-        public int? assignmentId, activityId, myPosition;
+        [JsonProperty("assignmentId")] public int? assignmentId { get; set; }
+        [JsonProperty("activityId")] public int? activityId { get; set; }
+        [JsonProperty("myPosition")] public int? myPosition { get; set; }
         public LeaderboardSubjectDTO[] subjects;
         public LeaderboardActivityDTO[] activities;
         public LeaderboardRowDTO[] rows;
@@ -53,7 +55,8 @@ namespace EduQuest.Student
     [Serializable] public class LeaderboardActivityDTO { public int id; public string title; }
     [Serializable] public class LeaderboardRowDTO
     {
-        public int? studentId, position;
+        [JsonProperty("studentId")] public int? studentId { get; set; }
+        [JsonProperty("position")] public int? position { get; set; }
         public string name;
         public float score, grade, points;
         public int completedCount, totalActivities, coverage;

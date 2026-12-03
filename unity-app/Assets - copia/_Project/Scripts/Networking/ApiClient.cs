@@ -13,14 +13,36 @@ public class ApiClient
         this.baseUrl = baseUrl.TrimEnd('/');
         this.sessionManager = sessionManager;
     }
+    // Las instancias de EduQuest comparten la detección. Se conservan las URLs
+    // explícitas de otros clientes que puedan crearse para pruebas.
+    private Task<string> ResolveBaseUrlAsync() => baseUrl == ApiConfig.BaseUrl
+        ? ApiConfig.ResolveBaseUrlAsync()
+        : Task.FromResult(baseUrl);
+
     public Task<T> GetAsync<T>(string endpoint) => Request<T>("GET", endpoint);
     public Task<TResponse> PostAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("POST", endpoint, body);
     public Task<TResponse> PatchAsync<TRequest, TResponse>(string endpoint, TRequest body) => Request<TResponse>("PATCH", endpoint, body);
     // Descarga binaria autenticada. No se expone el JWT en URLs externas.
+    private class FileLink { public string url; }
     public async Task<byte[]> GetBytesAsync(string endpoint)
     {
         if (!sessionManager.IsLoggedIn) throw new ApiException("Iniciá sesión para descargar el material.");
-        using (var request = UnityWebRequest.Get(baseUrl + endpoint))
+        var link = await GetAsync<FileLink>(endpoint + "?link=1");
+        if (!string.IsNullOrEmpty(link?.url))
+        {
+            if (!link.url.StartsWith("https://")) throw new ApiException("URL de descarga inválida.");
+            using (var direct = UnityWebRequest.Get(link.url))
+            {
+                direct.timeout = 60;
+                var op = direct.SendWebRequest();
+                while (!op.isDone) await Task.Yield();
+                if (direct.result != UnityWebRequest.Result.Success) throw new ApiException("No se pudo descargar el archivo de R2.");
+                return direct.downloadHandler.data;
+            }
+        }
+        if (!sessionManager.IsLoggedIn) throw new ApiException("Iniciá sesión para descargar el material.");
+        var resolvedBaseUrl = await ResolveBaseUrlAsync();
+        using (var request = UnityWebRequest.Get(resolvedBaseUrl + endpoint))
         {
             request.timeout = 60;
             request.SetRequestHeader("Authorization", "Bearer " + sessionManager.Token);
@@ -45,7 +67,8 @@ public class ApiClient
 
     public async Task<T> Request<T>(string method, string endpoint, object body = null)
     {
-        using (var request = new UnityWebRequest(baseUrl + endpoint, method))
+        var resolvedBaseUrl = await ResolveBaseUrlAsync();
+        using (var request = new UnityWebRequest(resolvedBaseUrl + endpoint, method))
         {
             request.timeout = 25;
             request.downloadHandler = new DownloadHandlerBuffer();

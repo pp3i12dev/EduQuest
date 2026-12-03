@@ -11,7 +11,7 @@
 </ui:VisualElement><ui:VisualElement class="tile-row">
 <ui:Button name="go-history" class="home-tile"><ui:VisualElement class="tile-icon art-history" /><ui:Label text="Historial" class="tile-title" /><ui:Label text="Revisá tus partidas" class="tile-subtitle" /></ui:Button>
 <ui:Button name="go-profile" class="home-tile"><ui:VisualElement class="tile-icon art-profile" /><ui:Label text="Perfil" class="tile-title" /><ui:Label text="Tu información" class="tile-subtitle" /></ui:Button></ui:VisualElement>
-<ui:VisualElement class="tile-row"><ui:Button name="go-ranking" class="home-tile"><ui:VisualElement class="tile-icon art-trophy" /><ui:Label text="Clasificaciones" class="tile-title" /><ui:Label text="Actividad y curso" class="tile-subtitle" /></ui:Button>
+<ui:VisualElement class="tile-row"><ui:Button name="go-ranking" class="home-tile"><ui:VisualElement class="tile-icon art-trophy" /><ui:Label text="Clasificaciones" class="tile-title ranking-title" /><ui:Label text="Actividad y curso" class="tile-subtitle" /></ui:Button>
 <ui:Button name="go-forum" class="home-tile"><ui:VisualElement class="tile-icon art-forum" /><ui:Label text="Foro" class="tile-title" /><ui:Label text="Consultá y compartí" class="tile-subtitle" /></ui:Button>
 </ui:VisualElement></ui:VisualElement>
 <ui:Label name="progress" text="Cargando actividades..." class="home-progress" /><ui:Button name="edit-profile" text="Editar mis datos" class="profile-link" /><ui:Label name="status" class="status" />

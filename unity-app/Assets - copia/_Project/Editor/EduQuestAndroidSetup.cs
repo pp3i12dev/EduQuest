@@ -27,6 +27,7 @@ public static class EduQuestAndroidSetup
         }
         var keep = EditorBuildSettings.scenes.Where(s => !paths.Contains(s.path) && !s.path.Contains("/_Project/Juegos/")).ToArray();
         EditorBuildSettings.scenes = paths.Select(p => new EditorBuildSettingsScene(p, true)).Concat(keep).ToArray();
+        EduQuestAndroidIdentity.Apply();
         AssetDatabase.SaveAssets();
         Debug.Log("EduQuest Android: orientación automática permitida y 13 escenas incluidas en Shared Scene List. " +
             "EQ_* utilizan orientación vertical. Revisá la Scene List del Build Profile Android activo.");
