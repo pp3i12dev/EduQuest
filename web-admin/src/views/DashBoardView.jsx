@@ -23,7 +23,6 @@ import {
     CalendarDays,
     Megaphone,
     ShieldCheck,
-    Settings2,
     LoaderCircle,
     MessageSquareText,
 } from 'lucide-react';
@@ -131,24 +130,6 @@ const SECTIONS = {
         }],
     },
 
-    configuration: {
-        label: 'Configuración',
-        eyebrow: 'Servicios institucionales',
-        description: 'Administrá correo institucional, Gemini y notificaciones notificaciones web. Consultá también el historial de claves.',
-        color: 'text-teal-300',
-        iconBackground: 'bg-teal-500/10',
-        iconBorder: 'border-teal-500/20',
-        hoverBorder: 'hover:border-teal-500/40',
-        gradient: 'from-teal-500/10 via-transparent to-transparent',
-        Icon: Settings2,
-        directPath: '/dashboard/service-config',
-        items: [{
-            key: 'serviceConfig', label: 'Configuración de servicios',
-            description: 'SMTP, Gemini y notificaciones web', color: 'text-teal-300',
-            iconBackground: 'bg-teal-500/10', Icon: Settings2,
-            path: '/dashboard/service-config', action: 'services:view', hideCount: true,
-        }],
-    },
 
     users: {
         label: 'Gestión de usuarios',
