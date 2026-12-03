@@ -80,6 +80,8 @@ public static class ApiConfig
     public static Task<string> ResolveBaseUrlAsync() => Task.FromResult(BaseUrl);
 #endif
 
+    public static string ForumAccessUrl => WebAdminUrl.Substring(0, WebAdminUrl.LastIndexOf('/')) + "/acceso-desde-app";
+
     public static async void OpenEmailVerification()
     {
         try

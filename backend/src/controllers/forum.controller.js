@@ -32,7 +32,7 @@ export const getThreadsBySubject =
 
             const threads =
                 await forumService.getThreadsBySubject(
-                    subjectId
+                    req.user, subjectId
                 );
 
             return res.json(threads);
@@ -77,7 +77,7 @@ export const getThread = async (
 
         const thread =
             await forumService.getThread(
-                threadId
+                req.user, threadId
             );
 
         return res.json(thread);

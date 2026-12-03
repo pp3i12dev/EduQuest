@@ -42,6 +42,7 @@ model User {
   preceptorProfile           PreceptorProfile?
   directorProfile            DirectorProfile?
   refreshTokens              RefreshToken[]
+  webForumAccessCodes        WebForumAccessCode[]
   sentInvitations            Invitation[]               @relation("SentInvitations")
   passwordResetTokens        PasswordResetToken[]
   createdEarlyNotices        EarlyNotice[]              @relation("EarlyNoticeCreator")

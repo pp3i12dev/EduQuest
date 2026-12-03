@@ -14,9 +14,9 @@ function getJwtSecret() {
 }
 
 // Genera un token válido durante 8 horas.
-export const generateToken = (payload) => {
+export const generateToken = (payload, expiresIn = '8h') => {
     return jwt.sign(payload, getJwtSecret(), {
-        expiresIn: '8h',
+        expiresIn,
     });
 };
 

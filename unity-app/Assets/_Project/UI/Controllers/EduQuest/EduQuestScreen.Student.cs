@@ -30,6 +30,7 @@ namespace EduQuest.Student
             Click("go-history", () => { StudentNavigation.RankingRequested = false; StudentNavigation.Go("History"); });
             Click("go-ranking", () => { StudentNavigation.RankingRequested = true; StudentNavigation.Go("History"); });
             Click("go-profile", () => StudentNavigation.Go("Profile"));
+            Click("go-forum", OpenForum);
             Click("home-settings", OpenSettings);
             ApplyIcon("level-icon", "LevelIcon");
             ApplyIcon("points-icon", "StarIcon");

@@ -12,6 +12,8 @@ export const findSubjects = async (user) => {
         )
     );
 
+    if (!user?.isSuperAdmin && !user?.institutionId) return [];
+
     if (isAdminOrStaff) {
         return prisma.subject.findMany({
             where: {
@@ -46,6 +48,7 @@ export const findSubjects = async (user) => {
             where: {
                 isActive: true,
                 deletedAt: null,
+                institutionId: user.institutionId,
                 teachers: {
                     some: {
                         teacherId: teacherProfile.id,
@@ -85,6 +88,7 @@ export const findSubjects = async (user) => {
         where: {
             isActive: true,
             deletedAt: null,
+            institutionId: user.institutionId,
             OR: [
                 {
                     teachers: {

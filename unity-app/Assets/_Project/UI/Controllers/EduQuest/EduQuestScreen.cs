@@ -122,6 +122,8 @@ namespace EduQuest.Student
             PaintClass("art-star", "AchievementStar");
             PaintClass("art-coin", "CoinIllustration");
             PaintClass("art-trophy", "TrophyIllustration");
+            PaintClass("art-forum", "ForumIllustration");
+            PaintClass("art-navforum", "NavForumWhite");
             PaintClass("art-book", "BookIllustration");
             PaintClass("art-gamepad", "GamepadIllustration");
             PaintClass("art-profile", "NavProfile");
@@ -229,6 +231,7 @@ namespace EduQuest.Student
             Click("nav-practice", () => StudentNavigation.Go("Practice"));
             Click("nav-history", () => StudentNavigation.Go("History"));
             Click("nav-profile", () => StudentNavigation.Go("Profile"));
+            Click("nav-forum", OpenForum);
             Click("nav-settings", OpenSettings);
             Click("nav-help", () => Status("Ayuda estará disponible próximamente.", true));
             Click("nav-logout", () =>
@@ -246,12 +249,57 @@ namespace EduQuest.Student
                 "Settings" => "nav-settings",
                 _ => "nav-home"
             };
-            foreach (var name in new[] { "nav-home", "nav-practice", "nav-subjects", "nav-history", "nav-profile", "nav-settings", "nav-help" })
+            foreach (var name in new[] { "nav-home", "nav-practice", "nav-subjects", "nav-history", "nav-profile", "nav-forum", "nav-settings", "nav-help" })
             {
                 var btn = root.Q<Button>(name);
                 if (btn != null) btn.EnableInClassList("nav-active", name == activeName);
             }
         }
+        private bool forumOpening;
+        private sealed class ForumAccessResponse { public string code; }
+
+        private async void OpenForum()
+        {
+            if (forumOpening) return;
+            if (!EduQuestRuntime.Session.IsLoggedIn || !EduQuestRuntime.Session.IsStudent())
+            {
+                Status("Iniciá sesión como estudiante para abrir el foro.");
+                return;
+            }
+            forumOpening = true;
+            var tile = Q<Button>("go-forum");
+            var nav = Q<Button>("nav-forum");
+            tile?.SetEnabled(false);
+            nav?.SetEnabled(false);
+            root.Q<VisualElement>(className: "screen")?.RemoveFromClassList("menu-open");
+            Status("Abriendo el foro...");
+            string sessionToken = EduQuestRuntime.Session.Token;
+            try
+            {
+                await ApiConfig.ResolveBaseUrlAsync();
+                var result = await EduQuestRuntime.Api.PostAsync<object, ForumAccessResponse>("/auth/forum-access", new { });
+                if (this == null || sessionToken != EduQuestRuntime.Session.Token) return;
+                if (result == null || string.IsNullOrWhiteSpace(result.code))
+                    throw new ApiException("No se pudo preparar el acceso al foro.");
+                // Solo se transfiere un código efímero; el JWT nunca se pone en la URL.
+                Application.OpenURL(ApiConfig.ForumAccessUrl + "#codigo=" + Uri.EscapeDataString(result.code));
+                Status("");
+            }
+            catch (ApiException ex)
+            {
+                if (this != null) Status(ex.Message);
+            }
+            catch (Exception)
+            {
+                if (this != null) Status("No se pudo abrir el foro. Intentá nuevamente.");
+            }
+            finally
+            {
+                forumOpening = false;
+                if (this != null) { tile?.SetEnabled(true); nav?.SetEnabled(true); }
+            }
+        }
+
         private void Click(string name, Action callback)
         {
             var button = root.Q<Button>(name);

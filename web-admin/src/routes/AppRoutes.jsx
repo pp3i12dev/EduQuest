@@ -47,6 +47,7 @@ import InstitutionCommunicationsView from '../views/InstitutionCommunicationsVie
 import MatchingActivityView from '../views/MatchingActivityView';
 import ForumView from '../views/ForumView';
 import ForumThreadView from '../views/ForumThreadView';
+import ForumAccessView from '../views/ForumAccessView';
 
 const ProtectedRoute = ({ children }) => {
     const { token } = useContext(AuthContext);
@@ -78,6 +79,7 @@ export default function AppRoutes() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/acceso-desde-app" element={<ForumAccessView />} />
                 <Route path="/registro-alumno" element={<StudentRegisterView />} />
                 <Route path="/registro-personal" element={<StaffRegisterView />} />
                 <Route path="/verificar-correo" element={<VerifyEmailView />} />

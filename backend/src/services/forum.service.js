@@ -33,13 +33,20 @@ const mapAuthor = (author) => ({
     role: getUserRole(author),
 });
 
+async function assertSubjectAccess(user, subjectId) {
+    const allowed = await repo.findSubjects(user);
+    if (!allowed.some(subject => subject.id === subjectId))
+        throw httpError(403, 'No tenés acceso a esta materia del foro.');
+}
+
 export const getSubjects = async (user) => {
     return repo.findSubjects(user);
 };
 
 export const getThreadsBySubject = async (
-    subjectId
+    user, subjectId
 ) => {
+    await assertSubjectAccess(user, Number(subjectId));
     const threads =
         await repo.findThreadsBySubject(
             Number(subjectId)
@@ -108,6 +115,7 @@ export const createThread = async (
         );
     }
 
+    await assertSubjectAccess(user, subjectId);
     return repo.createThread({
         title,
         content,
@@ -119,7 +127,7 @@ export const createThread = async (
 };
 
 export const getThread = async (
-    threadId
+    user, threadId
 ) => {
     const thread =
         await repo.findThreadById(
@@ -133,6 +141,7 @@ export const getThread = async (
         );
     }
 
+    await assertSubjectAccess(user, thread.subjectId);
     return {
         id: thread.id,
 
@@ -197,6 +206,7 @@ export const createReply = async (
         );
     }
 
+    await assertSubjectAccess(user, thread.subjectId);
     if (thread.isLocked) {
         throw httpError(
             400,

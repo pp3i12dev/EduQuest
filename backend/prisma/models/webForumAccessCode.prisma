@@ -1,0 +1,12 @@
+// Código efímero, de un solo uso, para continuar una sesión de Unity en EduWeb.
+model WebForumAccessCode {
+  tokenHash        String   @id
+  userId           Int
+  expiresAt        DateTime
+  sessionExpiresAt DateTime
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId])
+}
