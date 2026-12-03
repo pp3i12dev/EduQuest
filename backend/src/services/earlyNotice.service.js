@@ -77,8 +77,8 @@ const cleanReason = (value) => {
 };
 
 /**
- * Valida la hora estimada de llegada frente al horario de clase.
- * Se guarda como texto HH:mm para conservar el formato del horario.
+- Valida la hora estimada de llegada frente al horario de clase.
+- Se guarda como texto HH:mm para conservar el formato del horario.
  */
 const validateEstimatedArrival = (type, value, startTime, endTime) => {
     if (type !== 'LATE_ARRIVAL') {
@@ -189,6 +189,51 @@ const academicNow = () => {
         time: `${parts.hour}:${parts.minute}` };
 };
 
+// [NUEVO - LÍMITE DE CANCELACIÓN 1H] Constante y helpers para calcular minutos restantes hasta el inicio de clase.
+const ONE_HOUR_IN_MINUTES = 60;
+
+const toMinutesOfDay = (hhmm) => {
+    if (typeof hhmm !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(hhmm)) {
+        return null;
+    }
+    const [hours, minutes] = hhmm.split(':').map(Number);
+    return hours * 60 + minutes;
+};
+
+// [NUEVO - LÍMITE DE CANCELACIÓN 1H] Impide cancelar un aviso si falta menos de 1 hora para alguna clase afectada.
+const assertCanCancelBeforeOneHour = async (notice) => {
+    const now = academicNow();
+    const nowMinutes = toMinutesOfDay(now.time);
+    if (nowMinutes === null) return;
+
+    const affected = typeof repo.findNoticeClasses === 'function'
+        ? await repo.findNoticeClasses(notice.id)
+        : (Array.isArray(notice.affectedClasses) ? notice.affectedClasses : []);
+
+    const targets = affected.length > 0
+        ? affected
+        : [{ classDate: notice.classDate, startTime: notice.startTime }];
+
+    for (const cls of targets) {
+        if (!cls?.classDate || !cls?.startTime) continue;
+
+        const clsDate = new Date(cls.classDate);
+        const clsDayUtc = new Date(Date.UTC(clsDate.getUTCFullYear(), clsDate.getUTCMonth(), clsDate.getUTCDate()));
+        const startMinutes = toMinutesOfDay(cls.startTime);
+        if (startMinutes === null) continue;
+
+        const dayDiff = Math.round((clsDayUtc.getTime() - now.date.getTime()) / 86400000);
+        const minutesUntilStart = dayDiff * 1440 + (startMinutes - nowMinutes);
+
+        if (minutesUntilStart < ONE_HOUR_IN_MINUTES) {
+            fail(
+                409,
+                'No se puede cancelar el aviso: falta menos de 1 hora para el inicio de una clase afectada'
+            );
+        }
+    }
+};
+
 // Vigente hasta la hora final de la última clase afectada; avisos históricos
 // sin filas EarlyNoticeClass usan su fecha y horario original.
 const futureClassFilter = () => {
@@ -248,8 +293,8 @@ const loadNotice = async (user, id) => {
 };
 
 /**
- * Verifica que una asignación docente y un horario
- * puedan utilizarse para crear o modificar un aviso.
+- Verifica que una asignación docente y un horario
+- puedan utilizarse para crear o modificar un aviso.
  */
 const validateAssignment = async (
     user,
@@ -474,19 +519,19 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Opciones para el formulario de creación.
+- Opciones para el formulario de creación.
      *
-     * SUPER_ADMIN:
-     *   Todas las instituciones.
+- SUPER_ADMIN:
+-   Todas las instituciones.
      *
-     * DIRECTOR / PRECEPTOR:
-     *   Todas las asignaciones vigentes de su institución.
+- DIRECTOR / PRECEPTOR:
+-   Todas las asignaciones vigentes de su institución.
      *
-     * TEACHER:
-     *   Solo sus asignaciones vigentes.
+- TEACHER:
+-   Solo sus asignaciones vigentes.
      *
-     * STUDENT:
-     *   Sin autorización.
+- STUDENT:
+-   Sin autorización.
      */
     async getCreationOptions(jwtUser) {
         const user = await getContext(jwtUser);
@@ -533,11 +578,11 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Listado de avisos.
+- Listado de avisos.
      *
-     * Los estudiantes solo reciben avisos confirmados.
-     * Las autoridades y docentes pueden consultar
-     * los estados del proceso de validación.
+- Los estudiantes solo reciben avisos confirmados.
+- Las autoridades y docentes pueden consultar
+- los estados del proceso de validación.
      */
     async list(jwtUser, query = {}) {
         const user = await getContext(jwtUser);
@@ -653,7 +698,7 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Consulta de un aviso concreto.
+- Consulta de un aviso concreto.
      */
     async getById(jwtUser, id) {
         const user = await getContext(jwtUser);
@@ -681,13 +726,13 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Creación de avisos.
+- Creación de avisos.
      *
-     * Si lo crea el docente responsable:
-     *   CONFIRMED.
+- Si lo crea el docente responsable:
+-   CONFIRMED.
      *
-     * Si lo crea una autoridad:
-     *   PENDING.
+- Si lo crea una autoridad:
+-   PENDING.
      */
     async create(jwtUser, body) {
         const user = await getContext(jwtUser);
@@ -776,19 +821,19 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Edición de avisos.
+- Edición de avisos.
      *
-     * Pendiente:
-     *   Autoridad o docente responsable.
+- Pendiente:
+-   Autoridad o docente responsable.
      *
-     * Confirmado:
-     *   Solo docente responsable.
+- Confirmado:
+-   Solo docente responsable.
      *
-     * Rechazado:
-     *   Solo docente responsable, por ahora.
+- Rechazado:
+-   Solo docente responsable, por ahora.
      *
-     * El reenvío de rechazados se implementará
-     * como una operación independiente.
+- El reenvío de rechazados se implementará
+- como una operación independiente.
      */
     async update(jwtUser, id, body) {
         const user = await getContext(jwtUser);
@@ -942,7 +987,7 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Confirmación del docente responsable.
+- Confirmación del docente responsable.
      */
     async confirm(jwtUser, id) {
         const user = await getContext(jwtUser);
@@ -988,7 +1033,7 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Rechazo del docente responsable.
+- Rechazo del docente responsable.
      */
     async reject(jwtUser, id, body) {
         const user = await getContext(jwtUser);
@@ -1030,9 +1075,9 @@ export const earlyNoticeService = {
     },
 
     /**
-     * Desactivación lógica.
+- Desactivación lógica.
      *
-     * Conserva el registro para consulta histórica.
+- Conserva el registro para consulta histórica.
      */
     async deleteHistory(jwtUser, id) {
         const user = await getContext(jwtUser);
@@ -1077,6 +1122,9 @@ export const earlyNoticeService = {
                 'El aviso ya está desactivado'
             );
         }
+
+        // [NUEVO - LÍMITE DE CANCELACIÓN 1H] Verifica la ventana mínima de 1 hora antes de desactivar el aviso.
+        await assertCanCancelBeforeOneHour(notice);
 
         return repo.update(notice.id, {
             isActive: false,
