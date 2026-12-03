@@ -211,6 +211,17 @@ namespace EduQuest.Student
                 if (screen != null) screen.EnableInClassList("menu-open", !screen.ClassListContains("menu-open"));
             });
             Click("close-menu", () => screen?.RemoveFromClassList("menu-open"));
+            var drawer = root.Q<VisualElement>(className: "sidebar");
+            if (drawer != null && root.Q<VisualElement>("home-menu-layer") != null)
+            {
+                var children = drawer.Children().ToList();
+                var scroll = new ScrollView(ScrollViewMode.Vertical);
+                scroll.style.flexGrow = 1;
+                scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+                scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+                drawer.Add(scroll);
+                foreach (var child in children) scroll.Add(child);
+            }
             var curtain = Q<VisualElement>("menu-backdrop");
             if (curtain != null) curtain.RegisterCallback<ClickEvent>(_ => screen?.RemoveFromClassList("menu-open"));
             Click("nav-home", () => StudentNavigation.Go("Home"));
@@ -218,7 +229,7 @@ namespace EduQuest.Student
             Click("nav-practice", () => StudentNavigation.Go("Practice"));
             Click("nav-history", () => StudentNavigation.Go("History"));
             Click("nav-profile", () => StudentNavigation.Go("Profile"));
-            Click("nav-settings", () => StudentNavigation.Go("Settings"));
+            Click("nav-settings", OpenSettings);
             Click("nav-help", () => Status("Ayuda estará disponible próximamente.", true));
             Click("nav-logout", () =>
             {
@@ -244,7 +255,12 @@ namespace EduQuest.Student
         private void Click(string name, Action callback)
         {
             var button = root.Q<Button>(name);
-            if (button != null) button.clicked += callback;
+            if (button != null)
+            {
+                // El icono y el texto son decoración: todo el botón recibe el toque.
+                button.Query<VisualElement>().ForEach(child => { if (child != button) child.pickingMode = PickingMode.Ignore; });
+                button.clicked += callback;
+            }
         }
         private T Q<T>(string name) where T : VisualElement => root.Q<T>(name);
         private string Value(string name) => Q<TextField>(name)?.value?.Trim() ?? "";

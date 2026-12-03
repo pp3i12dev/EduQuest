@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useContext, useState, useCallback } from 'react';
 import { useUnreadNotifications } from '../hooks/useNotifications';
 
@@ -396,7 +397,7 @@ export default function DashboardLayout() {
                                         <p className="max-w-[170px] truncate text-xs text-slate-400">
                                             {displayRoles.length
                                                 ? ROLE_LABELS[displayRoles[0]] ||
-                                                displayRoles[0]
+                                                displayLabel(displayRoles[0])
                                                 : 'Usuario'}
                                         </p>
                                     </div>
@@ -447,7 +448,7 @@ export default function DashboardLayout() {
                                                             key={role}
                                                             className="rounded-md border border-blue-500/20 bg-blue-500/10 px-2 py-1 text-[10px] font-medium text-blue-300"
                                                         >
-                                                            {ROLE_LABELS[role] || role}
+                                                            {ROLE_LABELS[role] || displayLabel(role)}
                                                         </span>
                                                     ))}
                                                 </div>

@@ -331,7 +331,7 @@ export default function UsersListView({ role, title }) {
                             <tr className="text-left text-slate-400 border-b border-slate-800">
                                 <th className="py-2">Nombre</th>
                                 <th>DNI</th>
-                                <th>Email</th>
+                                <th>Correo electrónico</th>
                                 <th>Estado</th>
                                 <th className="text-right">Acciones</th>
                             </tr>
@@ -358,7 +358,7 @@ export default function UsersListView({ role, title }) {
                                                     : 'bg-slate-700 text-slate-400'
                                                 }`}
                                         >
-                                            {u.signupStatus === 'PENDING' ? (role === 'student' ? 'Correo sin verificar' : 'Pendiente de aprobación')
+                                            {u.signupStatus === 'PENDING' ? (role === 'student' && u.requestedRole === 'STUDENT' ? 'Correo sin verificar' : 'Pendiente de aprobación')
                                                 : u.signupStatus === 'REJECTED' ? 'Registro rechazado'
                                                 : u.isActive ? 'Activo' : 'Inactivo'}
                                         </span>
@@ -374,8 +374,8 @@ export default function UsersListView({ role, title }) {
 
                                         {canManageRole && <button
                                             onClick={() => toggleMutation.mutate({ id: u.id, isActive: !u.isActive })}
-                                            disabled={role === 'student' && !u.isActive && u.signupStatus === 'PENDING' && u.requestedRole === 'STUDENT'}
-                                            title={role === 'student' && !u.isActive && u.signupStatus === 'PENDING' ? 'Debe verificar su correo primero' : undefined}
+                                            disabled={!u.isActive && ['PENDING', 'REJECTED'].includes(u.signupStatus)}
+                                            title={!u.isActive && ['PENDING', 'REJECTED'].includes(u.signupStatus) ? 'Debe completar el procedimiento de registro correspondiente' : undefined}
                                             className="text-amber-400 hover:underline text-xs disabled:opacity-30"
                                         >{u.isActive ? 'Desactivar' : 'Activar'}</button>}
 

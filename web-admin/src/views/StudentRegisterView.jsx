@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, ChevronLeft, LoaderCircle, CheckCircle2, AlertTriangle } from 'lucide-react';
@@ -102,7 +103,7 @@ export default function StudentRegisterView() {
               <label className="block text-sm font-medium text-slate-200">Nivel educativo o carrera
                 <select name="careerId" className={`mt-2 ${fieldClass}`} value={values.careerId} onChange={field} disabled={!values.institutionId} required>
                   <option value="">Seleccioná nivel o carrera</option>
-                  {careers.map(c => <option value={c.id} key={c.id}>{c.nombre} ({c.level})</option>)}
+                  {careers.map(c => <option value={c.id} key={c.id}>{c.nombre} ({displayLabel(c.level)})</option>)}
                   <option value="none">Cursos generales (sin carrera asignada)</option>
                 </select></label>
               <p className="text-xs text-sky-200">El turno viene definido por el curso. No necesitás seleccionarlo por separado.</p>

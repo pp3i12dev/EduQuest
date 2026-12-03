@@ -165,6 +165,7 @@ export const setUserActive = ({
       id,
       ...(institutionId != null ? { institutionId } : {}),
       deletedAt: null,
+      ...(isActive ? { OR: [{ requestedRole: null, signupStatus: { notIn: ['PENDING', 'REJECTED'] } }, { requestedRole: null, signupStatus: null }, { signupStatus: 'APPROVED', emailVerifiedAt: { not: null } }] } : {}),
     },
     data: {
       isActive,
@@ -415,13 +416,10 @@ export const updateOwnPasswordHash = ({
   });
 };
 
-<<<<<<< HEAD
-=======
 // La autorización para consultar registros por institución se realiza además
 // en la capa de servicios. Esta consulta evita que el botón histórico active
 // solicitudes públicas sin aprobación.
 export const findUserByIdForInstitution = ({ id, institutionId }) => getPrisma().user.findFirst({
   where: { id, deletedAt: null, ...(institutionId != null ? { institutionId } : {}) },
-  select: { id: true, signupStatus: true },
+  select: { id: true, signupStatus: true, requestedRole: true, emailVerifiedAt: true },
 });
->>>>>>> e02008ba08c3b72abd82c94bc5c76a8ad014749e

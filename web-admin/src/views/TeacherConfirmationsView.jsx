@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -76,7 +77,7 @@ export default function TeacherConfirmationsView() {
             {notices.map((notice) => (
                 <article key={notice.id} className="space-y-4 rounded-xl border border-slate-700 bg-slate-900/90 p-5 shadow-lg">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h2 className="text-lg font-semibold">{TYPE_LABELS[notice.type] || notice.type} · Aviso #{notice.id}</h2>
+                        <h2 className="text-lg font-semibold">{TYPE_LABELS[notice.type] || displayLabel(notice.type)} · Aviso #{notice.id}</h2>
                         <span className="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300">Pendiente de confirmación</span>
                     </div>
                     <p className="text-sm text-slate-300">Del {formatDate(notice.periodStart || notice.classDate)} al {formatDate(notice.periodEnd || notice.periodStart || notice.classDate)} · {notice.classCount} clases afectadas</p>

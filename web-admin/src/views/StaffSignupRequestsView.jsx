@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -59,7 +60,7 @@ export default function StaffSignupRequestsView() {
       {query.isLoading ? <p className="py-8 text-slate-400">Cargando…</p> : shown.length === 0 ? <p className="py-8 text-slate-400">No hay solicitudes para los filtros elegidos.</p> :
       <div className="mt-4 grid gap-3 lg:grid-cols-2">{shown.map(u=><article key={u.id} className="eq-glass-card rounded-xl border border-slate-700 bg-slate-950/50 p-4">
         <div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold">{u.firstName} {u.lastName}</h3>
-          <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-xs text-teal-200">{labels[u.requestedRole]}</span></div>
+          <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-xs text-teal-200">{labels[u.requestedRole] || displayLabel(u.requestedRole)}</span></div>
         <p className="mt-2 break-all text-sm text-slate-300">{u.email} · DNI {u.dni}</p>
         <p className="mt-1 text-sm text-slate-400">{u.institution?.nombre}</p>
         {u.signupReviewReason && <p className="mt-2 text-sm text-amber-200">Motivo: {u.signupReviewReason}</p>}
@@ -68,7 +69,7 @@ export default function StaffSignupRequestsView() {
     </div>
     {confirm && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4"><div role="dialog" aria-modal="true" aria-labelledby="staff-review-title" className="w-full max-w-lg space-y-4 rounded-2xl border border-slate-600 bg-slate-900 p-6">
       <h3 id="staff-review-title" className="text-xl font-bold">Revisar alta de personal</h3>
-      <p className="text-sm text-slate-300">{confirm.firstName} {confirm.lastName}, {labels[confirm.requestedRole]} de {confirm.institution?.nombre}. Aprobar creará su perfil con un legajo interno provisional y le habilitará el ingreso. Podrás editar el legajo desde Gestión de usuarios.</p>
+      <p className="text-sm text-slate-300">{confirm.firstName} {confirm.lastName}, {labels[confirm.requestedRole] || displayLabel(confirm.requestedRole)} de {confirm.institution?.nombre}. Aprobar creará su perfil con un legajo interno provisional y le habilitará el ingreso. Podrás editar el legajo desde Gestión de usuarios.</p>
       <label className="block text-sm text-slate-200">Motivo de rechazo (obligatorio para rechazar)
         <textarea className={`${fieldClass} mt-1`} rows={3} maxLength={500} value={reason} onChange={e=>setReason(e.target.value)}/></label>
       {review.error && <p role="alert" className="text-sm text-red-300">{review.error.response?.data?.message || review.error.message}</p>}

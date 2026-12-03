@@ -30,7 +30,7 @@ namespace EduQuest.Student
             Click("go-history", () => { StudentNavigation.RankingRequested = false; StudentNavigation.Go("History"); });
             Click("go-ranking", () => { StudentNavigation.RankingRequested = true; StudentNavigation.Go("History"); });
             Click("go-profile", () => StudentNavigation.Go("Profile"));
-            Click("home-settings", () => StudentNavigation.Go("Settings"));
+            Click("home-settings", OpenSettings);
             ApplyIcon("level-icon", "LevelIcon");
             ApplyIcon("points-icon", "StarIcon");
             ApplyIcon("coins-icon", "CoinIcon");
@@ -485,7 +485,7 @@ namespace EduQuest.Student
             var points = Q<Label>("total-points");
             if (points != null) points.text = "CLASIFICACIONES DEL CURSO";
             var note = Q<Label>("history-note");
-            if (note != null) note.text = "Elegí una materia para ver el ranking general o el ranking por actividad de tu curso.";
+            if (note != null) note.text = "Elegí una materia para ver la clasificación general o la clasificación por actividad de tu curso.";
             Run(async () =>
             {
                 var data = await EduQuestRuntime.Student.Leaderboard();

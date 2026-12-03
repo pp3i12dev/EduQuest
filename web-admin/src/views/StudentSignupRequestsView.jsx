@@ -19,7 +19,7 @@ const formatted = value => value ? new Intl.DateTimeFormat('es-AR', {
 }).format(new Date(value)) : '—';
 const panel = 'rounded-2xl border border-slate-700 bg-slate-900/90 p-4 sm:p-5';
 
-/** Los grupos se obtienen del backend y están filtrados por la institución del usuario. */
+/** Los grupos se obtienen del servidor y están filtrados por la institución del usuario. */
 export default function StudentSignupRequestsView() {
   const qc = useQueryClient();
   const [tab, setTab] = useState('PENDING');

@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { courseLabel } from '../utils/courseShift';
 
 import { useState, useContext, useMemo, useEffect } from 'react';
@@ -318,7 +319,7 @@ function InviteForm({ onSubmit, onClose, isSaving, error }) {
                                         >
                                             {career.nombre}
                                             {career.level
-                                                ? ` (${career.level})`
+                                                ? ` (${displayLabel(career.level)})`
                                                 : ''}
                                         </option>
                                     ))}
@@ -809,7 +810,7 @@ export default function InvitationsListView() {
                                                 <td className="px-5 py-5">
                                                     <span className="rounded-lg border border-blue-500/10 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300">
                                                         {ROLE_LABELS[invitation.role] ||
-                                                            invitation.role}
+                                                            displayLabel(invitation.role)}
                                                     </span>
                                                 </td>
 

@@ -134,7 +134,7 @@ const SECTIONS = {
     configuration: {
         label: 'Configuración',
         eyebrow: 'Servicios institucionales',
-        description: 'Administrá correo institucional, Gemini y notificaciones Web Push. Consultá también el historial de claves.',
+        description: 'Administrá correo institucional, Gemini y notificaciones notificaciones web. Consultá también el historial de claves.',
         color: 'text-teal-300',
         iconBackground: 'bg-teal-500/10',
         iconBorder: 'border-teal-500/20',
@@ -144,7 +144,7 @@ const SECTIONS = {
         directPath: '/dashboard/service-config',
         items: [{
             key: 'serviceConfig', label: 'Configuración de servicios',
-            description: 'SMTP, Gemini y Web Push', color: 'text-teal-300',
+            description: 'SMTP, Gemini y notificaciones web', color: 'text-teal-300',
             iconBackground: 'bg-teal-500/10', Icon: Settings2,
             path: '/dashboard/service-config', action: 'services:view', hideCount: true,
         }],

@@ -1,3 +1,4 @@
+import { displayLabel } from "../../utils/displayLabels";
 const ROLE_STYLES = {
     TEACHER:
         'border-l-emerald-500',
@@ -45,10 +46,7 @@ export default function ReplyCard({
 
                 <span className="rounded-full bg-slate-800 px-2 py-1 text-xs text-slate-300">
                     {
-                        ROLE_LABELS[
-                            reply.author
-                                .role
-                        ]
+                        ROLE_LABELS[reply.author.role] || displayLabel(reply.author.role)
                     }
                 </span>
 

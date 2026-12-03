@@ -1,0 +1,1 @@
+C:\Users\Usuario\Desktop\EduQuest\unity-app\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\1x6b5i43\obj\arm64-v8a

@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -145,7 +146,7 @@ export default function ForumThreadView() {
                                             AUTHOR_BADGE_STYLES.STUDENT
                                         }`}
                                     >
-                                        {ROLE_LABELS[authorRole] || authorRole}
+                                        {ROLE_LABELS[authorRole] || displayLabel(authorRole)}
                                     </span>
                                 )}
 

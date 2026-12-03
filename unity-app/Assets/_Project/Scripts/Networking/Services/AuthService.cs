@@ -39,6 +39,16 @@ public class AuthService
             return ServiceResult<RegisterStudentResponseDTO>.Fail(ex.Message);
         }
     }
+    public class RegistrationAvailability
+    {
+        public bool available;
+        public string message;
+    }
+    public Task<RegistrationAvailability> RegistrationStatusAsync(int institutionId) =>
+        apiClient.GetAsync<RegistrationAvailability>($"/auth/registration-status?institutionId={institutionId}&type=student");
+    public Task<PasswordRecoveryResponseDTO> ResendVerificationAsync(string email) =>
+        apiClient.PostAsync<object, PasswordRecoveryResponseDTO>("/auth/resend-verification", new { email });
+
     // No requiere JWT: también funciona si el alumno olvidó sus credenciales.
     public Task<PasswordRecoveryResponseDTO> ForgotPasswordAsync(string email)
     {

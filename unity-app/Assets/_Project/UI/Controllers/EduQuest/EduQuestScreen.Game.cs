@@ -49,7 +49,7 @@ namespace EduQuest.Student
         private void SetupGame()
         {
             Q<Label>("game-title").text = StudentNavigation.PracticeMode || StudentNavigation.ActivityReplayMode
-                ? "Práctica · sin puntos ni cambios en el ranking"
+                ? "Práctica · sin puntos ni cambios en la clasificación"
                 : (StudentNavigation.ActivityName ?? "Actividad");
             // UI Toolkit puede heredar reglas .row y .primary que ensanchan y desplazan
             // ambos botones. El layout se fija aquí y en la clase específica eq-bool-stack.
@@ -427,7 +427,7 @@ namespace EduQuest.Student
             Q<Label>("result-score").text = last.score + "%" +
                 (training ? "" : "\nNota: " + last.grade.ToString("0.0") + "/10");
             Q<Label>("result-details").text = last.correct + " de " + last.total + " respuestas correctas" +
-                (training ? "\nPráctica: sin nueva nota, puntos ni posición en el ranking." : "\nPuntos recibidos: " + last.earnedPoints) +
+                (training ? "\nPráctica: sin nueva nota, puntos ni posición en la clasificación." : "\nPuntos recibidos: " + last.earnedPoints) +
                 "\n" + (last.score >= 60 ? "¡Actividad aprobada!" : "Podés seguir practicando para mejorar.") +
                 "\n" + (last.message ?? "");
             if (last.score >= 60) EduQuestSound.Success();

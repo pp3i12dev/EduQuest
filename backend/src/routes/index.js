@@ -12,12 +12,9 @@ import assignmentsRoutes from './assignment.routes.js';
 import unitRoutes from './unit.routes.js';
 import dashboardRoutes from './dashboard.routes.js';
 import activityRoutes from './activity.routes.js';
-<<<<<<< HEAD
-=======
 import aiActivityRoutes from './aiActivity.routes.js';
 import studyMaterialRoutes from './studyMaterial.routes.js';
 import assessmentRoutes from './assessment.routes.js';
->>>>>>> e02008ba08c3b72abd82c94bc5c76a8ad014749e
 
 // Notificaciones
 import notificationRoutes from './notification.routes.js';
@@ -46,7 +43,6 @@ router.use('/teacher-assessments', assessmentRoutes);
 
 router.use('/assignments', assignmentsRoutes);
 router.use('/dashboard', dashboardRoutes);
-router.use('/activities', activityRoutes);
 
 // Notificaciones
 router.use('/notifications', notificationRoutes);

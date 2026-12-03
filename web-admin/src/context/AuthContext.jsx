@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
      *
      * Conserva los campos existentes de sesión,
      * como roles e institución, cuando la respuesta
-     * del backend no los incluye.
+     * del servidor no los incluye.
      */
     const updateUserContext = useCallback((updatedData) => {
         if (!updatedData || typeof updatedData !== 'object') {
@@ -96,7 +96,7 @@ export const AuthProvider = ({ children }) => {
     /**
      * Reemplaza los datos de sesión cuando
      * se obtiene una versión completa y confiable
-     * del usuario desde el backend.
+     * del usuario desde el servidor.
      */
     const refreshUserContext = useCallback((userData) => {
         if (!userData || typeof userData !== 'object') {

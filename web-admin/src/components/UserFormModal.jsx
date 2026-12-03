@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useInstitutions, useMyInstitution } from '../hooks/useInstitution';
@@ -212,7 +213,7 @@ export default function UserFormModal({
         if (role !== 'student' || isEditing || !payload.courseId) delete payload.courseId;
         else payload.courseId = Number(payload.courseId);
         // Al editar, un legajo vacío significa conservar el actual.
-        // En altas nuevas el backend asigna una clave interna si no se indica uno.
+        // En altas nuevas el servidor asigna una clave interna si no se indica uno.
         if (isEditing) {
             const legajoKey = { student: 'legajoStudent', teacher: 'legajoTeacher', preceptor: 'legajoPreceptor' }[role];
             if (legajoKey && !String(payload[legajoKey] ?? '').trim()) delete payload[legajoKey];
@@ -251,7 +252,7 @@ export default function UserFormModal({
                 {/* ========================= */}
 
                 <h3 className="text-lg font-semibold">
-                    {isEditing ? 'Editar' : 'Nuevo'} {role}
+                    {isEditing ? 'Editar' : 'Nuevo'} {displayLabel(role)}
                 </h3>
 
                 {/* Institución obligatoria para todos los usuarios: la autoridad local no puede cambiarla. */}
@@ -504,7 +505,7 @@ export default function UserFormModal({
                                                 className="accent-blue-600 cursor-pointer"
                                             />
 
-                                            {roleKey}
+                                            {displayLabel(roleKey)}
 
                                             {isBeingRemoved && (
                                                 <span className="text-red-400 text-xs">

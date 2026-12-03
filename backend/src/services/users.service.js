@@ -525,12 +525,15 @@ export const toggleUserStatusService = async (
 
     // El registro público se activa al verificar el correo. Evitar que un
     // administrador eluda la comprobación de email de una cuenta nueva.
-    if (role === 'student' && Boolean(isActive)) {
+    if (Boolean(isActive)) {
         const existing = await userRepository.findUserByIdForInstitution({
-            id: Number(id), institutionId: requester.isSuperAdmin ? null : requester.institutionId,
+            id: Number(id), institutionId: requester.isSuperAdmin || requester.roles?.includes('SUPER_ADMIN') ? null : requester.institutionId,
         });
-        if (existing?.requestedRole === 'STUDENT' && !existing?.emailVerifiedAt) {
-            throw new ServiceError('Este alumno primero debe verificar su correo.', 409);
+        if (existing?.requestedRole && !existing.emailVerifiedAt) {
+            throw new ServiceError('Esta cuenta primero debe verificar su correo.', 409);
+        }
+        if (existing && ['PENDING', 'REJECTED'].includes(existing.signupStatus)) {
+            throw new ServiceError('La solicitud debe resolverse mediante el procedimiento de registro correspondiente.', 409);
         }
     }
     try {

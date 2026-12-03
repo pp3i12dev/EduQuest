@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 
 import { useContext, useMemo, useState } from 'react';
 import { Plus, Pencil, Trash2, GraduationCap } from 'lucide-react';
@@ -22,7 +23,7 @@ const LEVEL_LABELS = {
     PRIMARIO: 'Primario',
     SECUNDARIO: 'Secundario',
     TECNICATURA_SUPERIOR: 'Tecnicatura Superior',
-    TERCIARIO: 'Tecnicatura Superior', // Compatibilidad temporal de lectura con el backend anterior
+    TERCIARIO: 'Tecnicatura Superior', // Compatibilidad temporal de lectura con el servidor anterior
     UNIVERSITARIO: 'Universitario',
     POSTGRADO: 'Postgrado',
     CURSO: 'Curso',
@@ -252,7 +253,7 @@ export default function CareersListView() {
                                     </td>
 
                                     <td className="px-4 py-3">
-                                        {LEVEL_LABELS[career.level] ?? career.level}
+                                        {LEVEL_LABELS[career.level] ?? displayLabel(career.level)}
                                     </td>
 
                                     <td className="px-4 py-3">

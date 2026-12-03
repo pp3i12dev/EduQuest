@@ -1,3 +1,4 @@
+import { displayLabel } from "../../utils/displayLabels";
 import { Link } from 'react-router-dom';
 import {
     MessageSquare,
@@ -60,7 +61,7 @@ export default function ThreadCard({
                         >
                             {ROLE_LABELS[
                                 role
-                            ] || role}
+                            ] || displayLabel(role)}
                         </span>
 
                     </div>

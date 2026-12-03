@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BellRing, ChevronLeft, CircleCheck, CircleAlert, History, KeyRound, LoaderCircle, Mail, RefreshCw, Save, Send, ShieldCheck, Sparkles, TriangleAlert } from 'lucide-react';
@@ -82,7 +83,7 @@ export default function ServiceConfigView() {
     {isSuper && <div className={panel}><label className={label} htmlFor="institution-service-select">Institución a configurar</label><select id="institution-service-select" value={institutionId} onChange={e => setInstitutionId(e.target.value)} className={inputStyle}><option value="">Elegir institución</option>{institutions.map(inst => <option key={inst.id} value={inst.id}>{inst.nombre}</option>)}</select></div>}
     {!data && busy === 'load' && <div className="flex items-center gap-3 text-slate-300"><LoaderCircle className="animate-spin"/> Cargando configuración…</div>}
     {message && <div role="status" className={`flex items-start gap-2 rounded-xl border p-4 text-sm ${message.ok ? 'border-teal-400/30 bg-teal-900/20 text-teal-100' : 'border-rose-400/30 bg-rose-900/20 text-rose-100'}`}>{message.ok ? <CircleCheck size={19}/> : <CircleAlert size={19}/>}<span>{message.text}</span></div>}
-    {data && !data.vaultReady && <div className="flex gap-3 rounded-xl border border-amber-400/30 bg-amber-950/30 p-4 text-sm text-amber-100"><CircleAlert className="shrink-0"/> El backend necesita JWT_SECRET válida para proteger las credenciales. Es el mismo secreto que utiliza para el inicio de sesión, no una clave adicional de servicios.</div>}
+    {data && !data.vaultReady && <div className="flex gap-3 rounded-xl border border-amber-400/30 bg-amber-950/30 p-4 text-sm text-amber-100"><CircleAlert className="shrink-0"/> El servidor necesita JWT_SECRET válida para proteger las credenciales. Es el mismo secreto que utiliza para el inicio de sesión, no una clave adicional de servicios.</div>}
 
     {data && <>
       <section className={panel} aria-labelledby="mail-settings-heading">
@@ -101,7 +102,7 @@ export default function ServiceConfigView() {
 
       <section className={panel} aria-labelledby="gemini-settings-heading">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-3"><Sparkles className="text-violet-300"/><div><h2 id="gemini-settings-heading" className="text-lg font-bold">Inteligencia artificial — Gemini</h2><p className="text-xs text-slate-300">Generación asistida de borradores para docentes.</p></div></div><Status ready={data.gemini.configured} enabled={data.gemini.enabled}/></div>
-        {data.gemini.needsReconfiguration && <p role="alert" className="mb-4 rounded-lg border border-amber-400/30 bg-amber-950/30 p-3 text-sm text-amber-100">La clave Gemini antigua no se puede descifrar. Pegá nuevamente tu API Key y guardá los cambios.</p>}
+        {data.gemini.needsReconfiguration && <p role="alert" className="mb-4 rounded-lg border border-amber-400/30 bg-amber-950/30 p-3 text-sm text-amber-100">La clave Gemini antigua no se puede descifrar. Pegá nuevamente tu clave API y guardá los cambios.</p>}
         <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor="gemini-model" className={label}>Modelo</label><input id="gemini-model" className={inputStyle} value={gemini.model} onChange={e => setGemini(x => ({ ...x, model: e.target.value }))} placeholder="gemini-3.5-flash-lite" disabled={!canEdit}/></div><div><label htmlFor="gemini-secret" className={label}>Clave API</label><input id="gemini-secret" type="password" autoComplete="new-password" className={inputStyle} value={gemini.apiKey} onChange={e => setGemini(x => ({ ...x, apiKey: e.target.value }))} placeholder={data.gemini.configured ? 'Dejar vacío para conservar la actual' : 'Pegar clave API'} disabled={!canEdit}/></div></div>
         <p className="mt-2 text-xs text-slate-400">Pegá solo la clave de Gemini o la línea <code>GEMINI_API_KEY=...</code> de tu .env. EduQuest elimina comillas externas; la validez real se comprueba con «Probar conexión» después de guardar.</p>
         <label className="mt-4 flex items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-teal-500" checked={gemini.enabled} onChange={e => setGemini(x => ({ ...x, enabled: e.target.checked }))} disabled={!canEdit}/> Habilitar generación con IA</label>
@@ -112,11 +113,11 @@ export default function ServiceConfigView() {
       <section className={panel} aria-labelledby="push-settings-heading">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3"><BellRing className="text-teal-300"/><div>
-            <h2 id="push-settings-heading" className="text-lg font-bold">Notificaciones Web Push</h2>
+            <h2 id="push-settings-heading" className="text-lg font-bold">Notificaciones notificaciones web</h2>
             <p className="text-xs text-slate-300">Un solo par VAPID para toda la instalación de EduQuest, compartido por los colegios que utilicen este servidor.</p>
           </div></div><Status ready={data.push.configured} enabled={data.push.enabled}/>
         </div>
-        {data.push.needsReconfiguration && <p role="alert" className="mb-4 rounded-lg border border-rose-400/40 bg-rose-950/30 p-3 text-sm text-rose-100">Las claves VAPID existentes no se pueden descifrar. Si no se puede recuperar la configuración anterior del servidor, solo una regeneración excepcional permitirá reactivar Web Push. Esta operación anulará todas las suscripciones existentes.</p>}
+        {data.push.needsReconfiguration && <p role="alert" className="mb-4 rounded-lg border border-rose-400/40 bg-rose-950/30 p-3 text-sm text-rose-100">Las claves VAPID existentes no se pueden descifrar. Si no se puede recuperar la configuración anterior del servidor, solo una regeneración excepcional permitirá reactivar notificaciones web. Esta operación anulará todas las suscripciones existentes.</p>}
         <div className="rounded-xl border border-slate-700/70 bg-slate-950/35 p-4 text-xs text-slate-300">
           <p>Clave pública: {data.push.publicKey ? <span className="break-all font-mono">{data.push.publicKey}</span> : 'Todavía no generada'}</p>
           <p className="mt-2 flex items-center gap-2"><ShieldCheck size={15}/> La clave privada nunca se devuelve desde el servidor.</p>
@@ -124,13 +125,13 @@ export default function ServiceConfigView() {
         <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-950/20 p-4 text-sm text-amber-100" role="note">
           <div className="flex items-start gap-2"><TriangleAlert className="mt-0.5 shrink-0" size={20}/><div>
             <p className="font-bold">Generá las claves solo una vez. No deben cambiarse durante el uso habitual.</p>
-            <p className="mt-1">Regenerarlas desactiva todas las suscripciones Web Push registradas y cancela los envíos pendientes. Los usuarios deberán activar las notificaciones nuevamente en sus dispositivos, incluso en otras instituciones de esta instalación.</p>
+            <p className="mt-1">Regenerarlas desactiva todas las suscripciones notificaciones web registradas y cancela los envíos pendientes. Los usuarios deberán activar las notificaciones nuevamente en sus dispositivos, incluso en otras instituciones de esta instalación.</p>
             <p className="mt-2 font-semibold">La acción quedará registrada con el usuario responsable, su ID, rol y la fecha y hora exactas.</p>
           </div></div>
         </div>
         {data.push.lastGeneration && <div className="mt-4 rounded-xl border border-teal-500/25 bg-teal-950/20 px-4 py-3 text-sm text-teal-100">
           <p className="font-semibold">Última {data.push.lastGeneration.action === 'VAPID_REGENERATED' ? 'regeneración' : 'generación'} registrada</p>
-          <p className="mt-1">{data.push.lastGeneration.actorName} · {data.push.lastGeneration.actorRole} · Usuario #{data.push.lastGeneration.actorId}</p>
+          <p className="mt-1">{data.push.lastGeneration.actorName} · {displayLabel(data.push.lastGeneration.actorRole)} · Usuario #{data.push.lastGeneration.actorId}</p>
           <p className="mt-1 text-xs">{formatAuditDate(data.push.lastGeneration.createdAt)} (hora de Argentina)</p>
         </div>}
         {canPush && <div className="mt-5 space-y-4">
@@ -169,7 +170,7 @@ export default function ServiceConfigView() {
                 <thead className="bg-slate-800/80 text-slate-200"><tr><th className="px-4 py-3">Acción</th><th className="px-4 py-3">Responsable</th><th className="px-4 py-3">Fecha y hora (Argentina)</th></tr></thead>
                 <tbody>{data.push.history.map(record => <tr key={record.id} className="border-t border-slate-700/60 text-slate-300">
                   <td className="px-4 py-3">{record.action === 'VAPID_REGENERATED' ? 'Regeneración' : 'Generación inicial'}</td>
-                  <td className="px-4 py-3"><strong className="text-white">{record.actorName}</strong><div className="mt-1 text-xs">{record.actorRole} · Usuario #{record.actorId}</div>{record.actorEmail && <div className="text-xs">{record.actorEmail}</div>}</td>
+                  <td className="px-4 py-3"><strong className="text-white">{record.actorName}</strong><div className="mt-1 text-xs">{displayLabel(record.actorRole)} · Usuario #{record.actorId}</div>{record.actorEmail && <div className="text-xs">{record.actorEmail}</div>}</td>
                   <td className="px-4 py-3">{formatAuditDate(record.createdAt)}</td>
                 </tr>)}</tbody>
               </table>
@@ -177,7 +178,7 @@ export default function ServiceConfigView() {
           <p className="mt-2 text-xs text-slate-400">Se muestran las últimas 40 generaciones/regeneraciones. El registro completo queda en la base de datos, también si el responsable cambia su perfil.</p>
         </div>
       </section>
-      {!canEdit && <p className="text-sm text-slate-400">Tenés permisos de consulta. Para cambiar SMTP, Gemini o Web Push, contactá a un directivo o superadministrador.</p>}
+      {!canEdit && <p className="text-sm text-slate-400">Tenés permisos de consulta. Para cambiar SMTP, Gemini o notificaciones web, contactá a un directivo o superadministrador.</p>}
     </>}
   </div>;
 }

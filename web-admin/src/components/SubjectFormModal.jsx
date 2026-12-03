@@ -511,7 +511,7 @@ export default function SubjectFormModal({
                     )}
                     {careersError && (
                         <p role="alert" className="text-xs text-red-400">
-                            No se pudieron consultar las carreras. Revisá la conexión con el backend.
+                            No se pudieron consultar las carreras. Revisá la conexión con el servidor.
                         </p>
                     )}
                 </div>

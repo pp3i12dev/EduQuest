@@ -4,6 +4,7 @@ export function registerEduQuestPwa() {
     document.head.appendChild(manifest);
   }
   document.documentElement.lang = 'es-AR';
+  document.title = 'EduWeb';
   if (!document.querySelector('link[rel="apple-touch-icon"]')) {
     const appleIcon = document.createElement('link'); appleIcon.rel = 'apple-touch-icon'; appleIcon.href = '/icons/icon-192.png'; document.head.appendChild(appleIcon);
   }

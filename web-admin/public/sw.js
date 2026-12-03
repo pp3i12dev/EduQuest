@@ -2,8 +2,8 @@
 self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch { payload = {}; }
-  const title = String(payload.title || 'EduQuest').slice(0, 100);
-  const body = String(payload.body || 'Tenés una notificación en EduQuest.').slice(0, 240);
+  const title = String(payload.title || 'EduWeb').slice(0, 100);
+  const body = String(payload.body || 'Tenés una notificación en EduWeb.').slice(0, 240);
   const url = typeof payload.url === 'string' && payload.url.startsWith('/') && !payload.url.startsWith('//')
     ? payload.url : '/dashboard';
   event.waitUntil(self.registration.showNotification(title, {

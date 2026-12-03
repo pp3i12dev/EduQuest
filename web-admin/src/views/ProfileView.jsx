@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useContext, useEffect, useState } from 'react';
 import {
     UserRound,
@@ -606,7 +607,7 @@ export default function ProfileView() {
                                 key={role}
                                 className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300"
                             >
-                                {ROLE_LABELS[role] || role}
+                                {ROLE_LABELS[role] || displayLabel(role)}
                             </span>
                         ))}
                     </div>

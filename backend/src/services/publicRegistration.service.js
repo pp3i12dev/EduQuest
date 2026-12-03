@@ -66,7 +66,7 @@ export async function registerStaffService(data = {}) {
   if (typeof password !== 'string' || password.length < 10 || password.length > 128)
     bad('La contraseña debe tener entre 10 y 128 caracteres.');
   if (!Number.isSafeInteger(institutionId) || institutionId < 1) bad('Elegí una institución.');
-  await ensureVerificationEmailConfigured(institutionId);
+  await ensureVerificationEmailConfigured(institutionId, { type: 'staff' });
   if (telefono && telefono.length > 35) bad('El teléfono es demasiado largo.');
   const db = getPrisma();
   if (!await db.institution.findFirst({ where: { id: institutionId, isActive: true }, select: { id: true } }))
@@ -94,6 +94,7 @@ export async function registerStaffService(data = {}) {
     await sendVerificationToUser(user, challenge.raw);
   } catch (error) {
     console.error('[EduQuest] Falló el email de verificación del personal:', error?.message);
+    await db.emailVerificationToken.deleteMany({ where: { tokenHash: challenge.tokenHash } });
     bad('La cuenta se creó, pero no pudimos enviar el correo. Usá «Reenviar verificación».', 503);
   }
   return { message: 'Revisá tu correo para validar la dirección. Después, una autoridad deberá aprobar tu solicitud.' };
@@ -107,11 +108,13 @@ export async function resendVerificationService({ email } = {}) {
   const db = getPrisma();
   const user = await db.user.findFirst({
     where: { email: { equals: normalized, mode: 'insensitive' }, emailVerifiedAt: null,
-      requestedRole: { in: [...STAFF, 'STUDENT'] }, deletedAt: null, isActive: false },
+      requestedRole: { in: [...STAFF, 'STUDENT'] }, deletedAt: null, signupStatus: 'PENDING' },
     select: { id: true, email: true, firstName: true, institutionId: true },
   });
   if (!user) return { message: generic };
-  await ensureVerificationEmailConfigured(user.institutionId);
+  // El reenvío también debe servir para cuentas ya creadas aunque se cierren nuevas inscripciones.
+  try { await ensureVerificationEmailConfigured(user.institutionId, { type: 'staff' }); }
+  catch (error) { console.warn('[EduQuest] Reenvío no disponible:', error?.message); return { message: generic }; }
   const recent = await db.emailVerificationToken.findFirst({
     where: { userId: user.id, createdAt: { gt: new Date(Date.now() - 2 * 60 * 1000) } },
     select: { id: true },
@@ -145,11 +148,11 @@ export async function verifyEmailService({ token } = {}) {
     if (changed.count !== 1) bad('El enlace ya se utilizó.', 409);
     const user = await tx.user.findUnique({ where: { id: challenge.userId },
       select: { id: true, isActive: true, deletedAt: true, signupStatus: true, requestedRole: true, emailVerifiedAt: true } });
-    if (!user || user.deletedAt || user.isActive || user.signupStatus !== 'PENDING' || !user.requestedRole || user.emailVerifiedAt)
+    if (!user || user.deletedAt || user.signupStatus !== 'PENDING' || !user.requestedRole || user.emailVerifiedAt)
       bad('Esta solicitud ya no puede verificarse.', 409);
     const student = user.requestedRole === 'STUDENT';
     await tx.user.update({ where: { id: user.id }, data: {
-      emailVerifiedAt: new Date(), ...(student ? { signupStatus: 'APPROVED', isActive: true } : {}),
+      emailVerifiedAt: new Date(), ...(student ? { signupStatus: 'APPROVED', isActive: true } : { isActive: false }),
     } });
     await tx.emailVerificationToken.deleteMany({ where: { userId: user.id, id: { not: challenge.id } } });
     return { status: student ? 'ACTIVE' : 'AWAITING_APPROVAL',

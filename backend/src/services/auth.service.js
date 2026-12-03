@@ -50,7 +50,7 @@ export const loginService = async ({ email, dni, password }) => {
 
     // Defensa adicional: un alta pública incompleta nunca obtiene acceso,
     // aunque una operación administrativa cambie isActive por error.
-    if (user.requestedRole && user.signupStatus !== 'APPROVED' && user.isActive) {
+    if (user.requestedRole && (user.signupStatus !== 'APPROVED' || !user.emailVerifiedAt) && user.isActive) {
         throw new ServiceError('La cuenta todavía no completó la verificación o autorización necesaria.', 403);
     }
     if (!user.isActive) {
@@ -159,7 +159,7 @@ export const registerStudentService = async (data) => {
     });
     if (!institution) throw new ServiceError('La institución no está disponible para nuevas inscripciones.', 400);
 
-    if (careerId != null && course.careerId !== Number(careerId)) {
+    if ((careerId == null ? null : Number(careerId)) !== (course.careerId ?? null)) {
         throw new ServiceError('El curso no pertenece a la carrera seleccionada', 400);
     }
     // Mensaje amigable antes de intentar insertar. Sigue siendo necesario capturar P2002,
@@ -218,6 +218,7 @@ export const registerStudentService = async (data) => {
         await sendVerificationToUser(user, challenge.raw);
     } catch (error) {
         console.error('[EduQuest] Falló la verificación por correo del alumno:', error?.message);
+        await getPrisma().emailVerificationToken.deleteMany({ where: { tokenHash: challenge.tokenHash } });
         throw new ServiceError('Tu cuenta se creó, pero no pudimos enviar el mensaje. Utilizá «Reenviar verificación».', 503);
     }
     return {

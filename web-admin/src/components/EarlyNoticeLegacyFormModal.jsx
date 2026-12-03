@@ -1291,7 +1291,7 @@ export default function EarlyNoticeFormModal({
                                                         </button>
                                                     </div>
                                                 ))}
-                                                <p className="text-xs text-amber-300">Solo se comunicarán las clases seleccionadas. El backend actual limita este aviso a una misma asignación docente.</p>
+                                                <p className="text-xs text-amber-300">Solo se comunicarán las clases seleccionadas. El servidor actual limita este aviso a una misma asignación docente.</p>
                                             </div>
                                         )}
 

@@ -162,7 +162,7 @@ export default function TeacherAssessmentsView() {
   const assignment = assignments.find(item => String(item.id) === String(assignmentId));
   const students = useMemo(() => {
     const map = new Map();
-    // Todos los alumnos históricos del filtro vienen del backend, no de la página.
+    // Todos los alumnos históricos del filtro vienen del servidor, no de la página.
     for (const entry of filterOptions.students || []) map.set(String(entry.id), entry.name);
     // Incluimos también matriculados activos que aún no jugaron.
     for (const entry of leaderboard?.rows || []) {

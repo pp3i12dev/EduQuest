@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace EduQuest.Student
@@ -34,6 +35,47 @@ namespace EduQuest.Student
             }
         }
 
+        private VisualElement settingsOverlay;
+        private void OpenSettings()
+        {
+            if (settingsOverlay != null) return;
+            var tree = Resources.Load<VisualTreeAsset>("EduQuest/Views/Settings");
+            if (tree == null) { Status("No se encontró la configuración."); return; }
+            root.Q<VisualElement>(className: "screen")?.RemoveFromClassList("menu-open");
+            settingsOverlay = new VisualElement { name = "settings-overlay" };
+            settingsOverlay.style.position = Position.Absolute;
+            settingsOverlay.style.left = 0; settingsOverlay.style.right = 0;
+            settingsOverlay.style.top = 0; settingsOverlay.style.bottom = 0;
+            settingsOverlay.style.backgroundColor = new Color(0.16f, 0.09f, 0.36f);
+            var view = tree.Instantiate();
+            view.style.flexGrow = 1;
+            settingsOverlay.Add(view);
+            var original = root.Q<VisualElement>(className: "screen");
+            var inner = view.Q<VisualElement>(className: "screen");
+            if (inner != null && original != null)
+            {
+                foreach (var cls in new[]{ "mobile-portrait", "eq-compact", "eq-very-short" })
+                    inner.EnableInClassList(cls, original.ClassListContains(cls));
+                inner.style.paddingTop = original.style.paddingTop;
+                inner.style.paddingBottom = original.style.paddingBottom;
+                inner.style.paddingLeft = original.style.paddingLeft;
+                inner.style.paddingRight = original.style.paddingRight;
+            }
+            root.Add(settingsOverlay);
+            settingsOverlay.BringToFront();
+            // El contenido anterior no puede recibir pulsaciones detrás de la configuración.
+            if (original != null) original.SetEnabled(false);
+            void Close()
+            {
+                settingsOverlay?.RemoveFromHierarchy(); settingsOverlay = null;
+                if (original != null) original.SetEnabled(true);
+            }
+            view.Q<Button>("settings-back")?.RegisterCallback<ClickEvent>(_ => Close());
+            view.Q<Button>("settings-back-top")?.RegisterCallback<ClickEvent>(_ => Close());
+            SetupAudioPreferences(view);
+            ApplyThemeArt();
+        }
+
         private void SetupSettings()
         {
             SetupAudioPreferences();
@@ -41,10 +83,10 @@ namespace EduQuest.Student
             Click("settings-back-top", () => StudentNavigation.Go("Home"));
         }
 
-        private void SetupAudioPreferences()
+        private void SetupAudioPreferences(VisualElement scope = null)
         {
-            var container = Q<VisualElement>("audio-settings");
-            var toggle = Q<Button>("audio-toggle");
+            var container = (scope ?? root).Q<VisualElement>("audio-settings");
+            var toggle = (scope ?? root).Q<Button>("audio-toggle");
             if (container == null || toggle == null) return;
 
             void RefreshLabel()

@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { createPortal } from 'react-dom';
 import { useContext, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -334,7 +335,7 @@ function NoticeDetails({ notice, onClose, token }) {
                         <StatusBadge status={notice.status} />
 
                         <span className="rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300">
-                            {TYPES[notice.type] || notice.type}
+                            {TYPES[notice.type] || displayLabel(notice.type)}
                         </span>
 
                         {notice.isActive === false && (
@@ -365,9 +366,7 @@ function NoticeDetails({ notice, onClose, token }) {
                         </DetailItem>
 
                         <DetailItem label="Turno">
-                            {SHIFTS[notice.shift] ||
-                                notice.shift ||
-                                '—'}
+                            {SHIFTS[notice.shift] || displayLabel(notice.shift, '—')}
                         </DetailItem>
 
                         <DetailItem label="Día de cursada">
@@ -391,7 +390,7 @@ function NoticeDetails({ notice, onClose, token }) {
                                             <td className="py-2 pr-4 whitespace-nowrap">{cls.startTime} a {cls.endTime}</td>
                                             <td className="py-2 pr-4">{cls.teacherSubject?.subject?.nombre || notice.subject?.nombre || '—'}</td>
                                             <td className="py-2 pr-4">{cls.teacherSubject?.course?.nombre || notice.course?.nombre || '—'}</td>
-                                            <td className="py-2 whitespace-nowrap">{MODALITIES[cls.modality] || (cls.modality || '—')}</td>
+                                            <td className="py-2 whitespace-nowrap">{MODALITIES[cls.modality] || displayLabel(cls.modality, '—')}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -461,7 +460,7 @@ function NoticeDetails({ notice, onClose, token }) {
                             <ol className="mt-3 space-y-2">
                                 {history.revisions.map(r => (
                                     <li key={r.id} className="rounded-lg border border-slate-700 p-3 text-sm text-slate-200">
-                                        <strong>Versión {r.version}</strong> · {r.action} · {formatDateTime(r.createdAt)}
+                                        <strong>Versión {r.version}</strong> · {displayLabel(r.action)} · {formatDateTime(r.createdAt)}
                                     </li>
                                 ))}
                             </ol>
@@ -1133,7 +1132,7 @@ export default function EarlyNoticesView({
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     <span className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs text-blue-300">
                                         {TYPES[notice.type] ||
-                                            notice.type}
+                                            displayLabel(notice.type)}
                                     </span>
 
                                     {notice.isActive === false && (
@@ -1304,7 +1303,7 @@ export default function EarlyNoticesView({
 
                                             <p className="mt-1 text-xs text-blue-400">
                                                 {TYPES[notice.type] ||
-                                                    notice.type}
+                                                    displayLabel(notice.type)}
                                             </p>
                                         </td>
 
@@ -1397,7 +1396,7 @@ export default function EarlyNoticesView({
                     ? '¿Querés desactivar este aviso? Dejará de estar vigente, pero el registro se conservará en el historial.'
                     : 'Esta acción retirará los avisos seleccionados del historial visible. No se podrán recuperar desde la interfaz.'}
                 subject={pendingAction?.notice
-                    ? `Aviso #${pendingAction.notice.id} · ${TYPES[pendingAction.notice.type] || pendingAction.notice.type} · ${noticePeriod(pendingAction.notice)}`
+                    ? `Aviso #${pendingAction.notice.id} · ${TYPES[pendingAction.notice.type] || displayLabel(pendingAction.notice.type)} · ${noticePeriod(pendingAction.notice)}`
                     : pendingAction?.ids?.length
                         ? `${pendingAction.ids.length} avisos seleccionados en esta página`
                         : ''}

@@ -80,6 +80,16 @@ public static class ApiConfig
     public static Task<string> ResolveBaseUrlAsync() => Task.FromResult(BaseUrl);
 #endif
 
+    public static async void OpenEmailVerification()
+    {
+        try
+        {
+            await ResolveBaseUrlAsync();
+            Application.OpenURL(WebAdminUrl.Substring(0, WebAdminUrl.LastIndexOf('/')) + "/verificar-correo");
+        }
+        catch (ApiException ex) { Debug.LogWarning("EduQuest: " + ex.Message); }
+    }
+
     // Los botones existentes usan el mismo entorno que la API, sin añadir UI.
     public static async void OpenWebAdmin()
     {

@@ -82,8 +82,8 @@ export default function TeacherActivityStudioView() {
       if (assignment.status === 'fulfilled') setDetail(assignment.value);
       if (planning.status === 'fulfilled') setUnits(planning.value);
       const faults = [];
-      if (assignment.status === 'rejected') faults.push(`GET /teacher-subjects/${teacherSubjectId}: ${errorText(assignment.reason)}`);
-      if (planning.status === 'rejected') faults.push(`GET /units?teacherSubjectId=${teacherSubjectId}: ${errorText(planning.reason)}`);
+      if (assignment.status === 'rejected') faults.push(`Consulta de la materia: ${errorText(assignment.reason)}`);
+      if (planning.status === 'rejected') faults.push(`Consulta de las unidades: ${errorText(planning.reason)}`);
       setError(faults.join(' | '));
       setLoading(false);
     });
@@ -194,7 +194,7 @@ export default function TeacherActivityStudioView() {
   const disabled = !!busy;
   const topicExists = units.some(unit => (unit.topics || []).some(t => String(t.id) === String(topicId)));
   if (loading) return <div className="p-8 text-slate-200">Cargando taller de actividades...</div>;
-  if (!detail) return <div role="alert" className="space-y-3 p-8 text-rose-300"><p>{error || 'No se encontró la materia.'}</p><p className="text-sm text-slate-400">Verificá que tu backend esté actualizado, que Prisma Client haya sido regenerado y que los endpoints GET /teacher-subjects/:id y GET /units respondan sin error.</p><button onClick={() => window.location.reload()} className="rounded-lg border border-slate-500 px-3 py-2 text-white">Reintentar</button></div>;
+  if (!detail) return <div role="alert" className="space-y-3 p-8 text-rose-300"><p>{error || 'No se encontró la materia.'}</p><p className="text-sm text-slate-400">Verificá que tu servidor esté actualizado, que el cliente de Prisma se haya actualizado y que las rutas GET /teacher-subjects/:id y GET /units respondan sin error.</p><button onClick={() => window.location.reload()} className="rounded-lg border border-slate-500 px-3 py-2 text-white">Reintentar</button></div>;
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 pb-12 text-slate-100">
       <header className="rounded-2xl border border-blue-500/20 bg-gradient-to-r from-slate-900 via-slate-900 to-blue-950 p-6 sm:p-8">
@@ -248,7 +248,7 @@ export default function TeacherActivityStudioView() {
               <p className="mt-2 text-xs text-slate-400">Gemini ajustará la complejidad al nivel elegido. En creación manual queda registrado para referencia docente. No cambia artificialmente la nota.</p>
             </div>
             <p className="text-xs text-slate-400">{types.find(x => x.value === gameType)?.help}. La IA puede consumir cuota de Gemini.</p>
-            {geminiStatus && <p role="status" className={`rounded-lg px-3 py-2 text-xs ${geminiStatus.configured ? 'bg-emerald-950 text-emerald-200' : 'bg-amber-950 text-amber-200'}`}>{geminiStatus.configured ? `Gemini configurado en Express · ${geminiStatus.model}` : 'Gemini no configurado en backend/.env. Podés crear juegos manuales igualmente.'}</p>}
+            {geminiStatus && <p role="status" className={`rounded-lg px-3 py-2 text-xs ${geminiStatus.configured ? 'bg-emerald-950 text-emerald-200' : 'bg-amber-950 text-amber-200'}`}>{geminiStatus.configured ? `Gemini configurado en Express · ${geminiStatus.model}` : 'Gemini no configurado en configuración del servidor. Podés crear juegos manuales igualmente.'}</p>}
             <button type="button" disabled={disabled || !topicExists || (sourceMode === 'pdf' && !documentId)} onClick={generate} className={`${btn} w-full bg-amber-400 text-slate-950 hover:bg-amber-300 disabled:cursor-not-allowed`}><Sparkles size={18}/>{busy === 'generate' ? 'Generando preguntas...' : 'Generar preguntas con Gemini'}</button>
             <button type="button" onClick={startManual} disabled={disabled || !topicExists} className={`${btn} w-full border border-violet-400/60 text-violet-200 hover:bg-violet-500/10`}>Crear actividad manualmente (sin costo de IA)</button>
             {!topicExists && <p className="text-xs text-amber-300">Primero seleccioná un tema en el paso 1.</p>}

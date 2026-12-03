@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 
 import { useState, useEffect } from 'react';
 import { useInstitutions } from '../hooks/useInstitution';
@@ -196,7 +197,7 @@ export default function CourseFormModal({
 
                         {availableCareers.map((career) => (
                             <option key={career.id} value={career.id}>
-                                {career.nombre} ({career.level})
+                                {career.nombre} ({displayLabel(career.level)})
                             </option>
                         ))}
                     </select>

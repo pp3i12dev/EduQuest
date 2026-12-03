@@ -7,4 +7,12 @@ api.interceptors.request.use(config => {
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 }, error => Promise.reject(error));
+// Los errores de transporte de Axios vienen en inglés; no mostrarlos al usuario.
+api.interceptors.response.use(response => response, error => {
+  if (!error.response) error.message = error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT'
+    ? 'El servidor tardó demasiado en responder. Intentá nuevamente.'
+    : 'No se pudo conectar con el servidor. Verificá tu conexión.';
+  else if (typeof error.response.data?.message !== 'string') error.message = `No se pudo completar la operación (HTTP ${error.response.status}).`;
+  return Promise.reject(error);
+});
 export default api;

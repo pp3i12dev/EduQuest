@@ -1,3 +1,4 @@
+import { displayLabel } from "../utils/displayLabels";
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
@@ -103,7 +104,7 @@ export default function AcceptInvitationView() {
                     <h2 className="text-lg font-semibold">No se puede usar esta invitación</h2>
                     <p className="text-sm text-red-400">{loadError}</p>
                     <button onClick={() => navigate('/login')} className="text-sm text-blue-400 hover:underline">
-                        Ir al login
+                        Ir al inicio de sesión
                     </button>
                 </div>
             </div>
@@ -115,7 +116,7 @@ export default function AcceptInvitationView() {
             <div className={wrapper}>
                 <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-sm text-center space-y-2">
                     <h2 className="text-lg font-semibold">¡Invitación aceptada!</h2>
-                    <p className="text-sm text-slate-400">Tu cuenta ya está activa. Podés iniciar sesión sin esperar aprobación. Te estamos llevando al login...</p>
+                    <p className="text-sm text-slate-400">Tu cuenta ya está activa. Podés iniciar sesión sin esperar aprobación. Te estamos llevando al inicio de sesión...</p>
                 </div>
             </div>
         );
@@ -130,7 +131,7 @@ export default function AcceptInvitationView() {
                 <div>
                     <h2 className="text-lg font-semibold">Completá tu registro</h2>
                     <p className="text-sm text-slate-400">
-                        {invitation.email} · {ROLE_LABELS[invitation.role]}
+                        {invitation.email} · {ROLE_LABELS[invitation.role] || displayLabel(invitation.role)}
                     </p>
                     <p className="mt-1 text-xs text-cyan-300">{invitation.institutionName}{invitation.courseName ? ` · Curso: ${invitation.courseName}` : ''} · Alta directa, sin aprobación adicional</p>
                 </div>

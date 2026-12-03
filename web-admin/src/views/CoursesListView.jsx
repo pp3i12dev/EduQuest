@@ -380,7 +380,7 @@ export default function CoursesListView() {
                 title="Eliminar curso"
                 message={
                     deletingCourse
-                        ? `¿Confirmás eliminar "${deletingCourse.nombre}"? Si tiene alumnos, docentes u horarios asociados, el backend puede impedir la eliminación.`
+                        ? `¿Confirmás eliminar "${deletingCourse.nombre}"? Si tiene alumnos, docentes u horarios asociados, el servidor puede impedir la eliminación.`
                         : ''
                 }
                 confirmLabel="Eliminar"

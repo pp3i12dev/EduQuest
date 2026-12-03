@@ -1,6 +1,6 @@
 {
-  "name": "EduQuest — Portal educativo",
-  "short_name": "EduQuest",
+  "name": "EduWeb",
+  "short_name": "EduWeb",
   "id": "/",
   "start_url": "/login",
   "scope": "/",

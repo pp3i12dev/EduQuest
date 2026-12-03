@@ -46,7 +46,7 @@ function TeacherAcademicInfo({ assignments }) {
 }
 
 // La API Clipboard funciona en HTTPS y localhost. El respaldo sirve en
-// navegadores antiguos; nunca copiamos datos que el backend no haya autorizado.
+// navegadores antiguos; nunca copiamos datos que el servidor no haya autorizado.
 async function writeContactToClipboard(value) {
   if (navigator.clipboard?.writeText) {
     try { await navigator.clipboard.writeText(value); return; } catch { /* Respaldo */ }
