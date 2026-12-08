@@ -153,8 +153,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 620353400}
   - {fileID: 2035341498}
+  - {fileID: 620353400}
   - {fileID: 1649012198}
   - {fileID: 1519723828}
   - {fileID: 1738084626}
@@ -246,7 +246,7 @@ GameObject:
   - component: {fileID: 55363338}
   - component: {fileID: 55363339}
   m_Layer: 0
-  m_Name: casas (3)
+  m_Name: casas_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -338,7 +338,7 @@ GameObject:
   - component: {fileID: 70763494}
   - component: {fileID: 70763495}
   m_Layer: 0
-  m_Name: calle-manoCentro_v2
+  m_Name: calle-manoCentro_v2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -430,7 +430,7 @@ GameObject:
   - component: {fileID: 79310062}
   - component: {fileID: 79310063}
   m_Layer: 0
-  m_Name: calle-manoCentro_v2 (3)
+  m_Name: calle-manoCentro_v2_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -605,7 +605,7 @@ GameObject:
   - component: {fileID: 146392989}
   - component: {fileID: 146392990}
   m_Layer: 0
-  m_Name: rambla (3)
+  m_Name: rambla_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -673,7 +673,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c367296a05043242ac7d24ec034e70a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -834,7 +834,7 @@ GameObject:
   - component: {fileID: 260308457}
   - component: {fileID: 260308458}
   m_Layer: 0
-  m_Name: casas (2)
+  m_Name: casas_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -926,7 +926,7 @@ GameObject:
   - component: {fileID: 301999567}
   - component: {fileID: 301999568}
   m_Layer: 0
-  m_Name: cielo (4)
+  m_Name: cielo_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1036,8 +1036,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 70763494}
   - {fileID: 1363103852}
+  - {fileID: 70763494}
   - {fileID: 1330178731}
   - {fileID: 710905341}
   - {fileID: 79310062}
@@ -1085,7 +1085,7 @@ GameObject:
   - component: {fileID: 356081700}
   - component: {fileID: 356081701}
   m_Layer: 0
-  m_Name: calle-manoAeropuerto_v2_0
+  m_Name: calle-manoAeropuerto_v2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1153,7 +1153,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7542419563621813649, guid: ecc32760a49ab634886715fac79eab01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1435,7 +1435,7 @@ GameObject:
   - component: {fileID: 446353184}
   - component: {fileID: 446353185}
   m_Layer: 0
-  m_Name: cielo (1)
+  m_Name: cielo_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1620,8 +1620,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2131952733}
   - {fileID: 301999567}
+  - {fileID: 2131952733}
   - {fileID: 446353184}
   - {fileID: 2133846203}
   - {fileID: 1291506749}
@@ -1763,8 +1763,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 770683377}
   - {fileID: 1632007105}
+  - {fileID: 770683377}
   - {fileID: 2132018196}
   - {fileID: 1630411438}
   m_Father: {fileID: 856266058}
@@ -1907,7 +1907,7 @@ GameObject:
   - component: {fileID: 620353400}
   - component: {fileID: 620353401}
   m_Layer: 0
-  m_Name: vereda
+  m_Name: vereda_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1975,7 +1975,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e59e6c7525fb1bb4daf1f954a8a86ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2133,7 +2133,7 @@ GameObject:
   - component: {fileID: 710905341}
   - component: {fileID: 710905342}
   m_Layer: 0
-  m_Name: calle-manoCentro_v2 (2)
+  m_Name: calle-manoCentro_v2_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2225,7 +2225,7 @@ GameObject:
   - component: {fileID: 735738913}
   - component: {fileID: 735738914}
   m_Layer: 0
-  m_Name: rambla (4)
+  m_Name: rambla_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2293,7 +2293,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c367296a05043242ac7d24ec034e70a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2392,7 +2392,7 @@ GameObject:
   - component: {fileID: 770683377}
   - component: {fileID: 770683378}
   m_Layer: 0
-  m_Name: nubes
+  m_Name: nubes_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2484,7 +2484,7 @@ GameObject:
   - component: {fileID: 824459878}
   - component: {fileID: 824459879}
   m_Layer: 0
-  m_Name: rambla
+  m_Name: rambla_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2499,7 +2499,7 @@ Transform:
   m_GameObject: {fileID: 824459877}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.614258, y: 0.21881104, z: 0}
+  m_LocalPosition: {x: -20.66, y: 0.21881104, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2552,7 +2552,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c367296a05043242ac7d24ec034e70a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3231,7 +3231,7 @@ GameObject:
   - component: {fileID: 1028459438}
   - component: {fileID: 1028459439}
   m_Layer: 0
-  m_Name: casas
+  m_Name: casas_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3370,8 +3370,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 824459878}
   - {fileID: 735738913}
+  - {fileID: 824459878}
   - {fileID: 1929094372}
   - {fileID: 1276459193}
   - {fileID: 146392989}
@@ -3406,8 +3406,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 356081700}
   - {fileID: 1262571944}
+  - {fileID: 356081700}
   - {fileID: 1901304964}
   - {fileID: 1514419113}
   - {fileID: 1381076723}
@@ -3774,7 +3774,7 @@ GameObject:
   - component: {fileID: 1262571944}
   - component: {fileID: 1262571945}
   m_Layer: 0
-  m_Name: calle-manoAeropuerto_v2_0 (4)
+  m_Name: calle-manoAeropuerto_v2_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3842,7 +3842,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7542419563621813649, guid: ecc32760a49ab634886715fac79eab01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3866,7 +3866,7 @@ GameObject:
   - component: {fileID: 1276459193}
   - component: {fileID: 1276459194}
   m_Layer: 0
-  m_Name: rambla (2)
+  m_Name: rambla_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3881,7 +3881,7 @@ Transform:
   m_GameObject: {fileID: 1276459192}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20.405884, y: 0.21881104, z: 0}
+  m_LocalPosition: {x: 19.75, y: 0.21881104, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3934,7 +3934,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c367296a05043242ac7d24ec034e70a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4050,7 +4050,7 @@ GameObject:
   - component: {fileID: 1291506749}
   - component: {fileID: 1291506750}
   m_Layer: 0
-  m_Name: cielo (3)
+  m_Name: cielo_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4343,7 +4343,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 62a676ee4985c3f4fa145b7cb3a070bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4367,7 +4367,7 @@ GameObject:
   - component: {fileID: 1330178731}
   - component: {fileID: 1330178732}
   m_Layer: 0
-  m_Name: calle-manoCentro_v2 (1)
+  m_Name: calle-manoCentro_v2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4537,7 +4537,7 @@ GameObject:
   - component: {fileID: 1363103852}
   - component: {fileID: 1363103853}
   m_Layer: 0
-  m_Name: calle-manoCentro_v2 (4)
+  m_Name: calle-manoCentro_v2_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4629,7 +4629,7 @@ GameObject:
   - component: {fileID: 1381076723}
   - component: {fileID: 1381076724}
   m_Layer: 0
-  m_Name: calle-manoAeropuerto_v2_0 (3)
+  m_Name: calle-manoAeropuerto_v2_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4697,7 +4697,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7542419563621813649, guid: ecc32760a49ab634886715fac79eab01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4842,7 +4842,7 @@ GameObject:
   - component: {fileID: 1424868101}
   - component: {fileID: 1424868102}
   m_Layer: 0
-  m_Name: casas (1)
+  m_Name: casas_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4991,6 +4991,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7341147240121010958, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -3394853252622029208, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
       propertyPath: m_SortingOrder
       value: 10
@@ -5022,6 +5026,26 @@ PrefabInstance:
     - target: {fileID: -1596377095701646952, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -208.747
+      objectReference: {fileID: 0}
+    - target: {fileID: -1497300047148361774, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 513465082847123328, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3725613321712544271, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4150765659954918811, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4734149700843708559, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6284228940855221765, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
       propertyPath: m_RootBone
@@ -5066,6 +5090,10 @@ PrefabInstance:
     - target: {fileID: 7808590509582760705, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 49.407
+      objectReference: {fileID: 0}
+    - target: {fileID: 8340643566895607590, guid: 7f44e49eeb2799642be981afa7a938d9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5125,7 +5153,7 @@ GameObject:
   - component: {fileID: 1514419113}
   - component: {fileID: 1514419114}
   m_Layer: 0
-  m_Name: calle-manoAeropuerto_v2_0 (2)
+  m_Name: calle-manoAeropuerto_v2_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5193,7 +5221,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7542419563621813649, guid: ecc32760a49ab634886715fac79eab01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5217,7 +5245,7 @@ GameObject:
   - component: {fileID: 1519723828}
   - component: {fileID: 1519723829}
   m_Layer: 0
-  m_Name: vereda (2)
+  m_Name: vereda_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5285,7 +5313,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e59e6c7525fb1bb4daf1f954a8a86ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5464,8 +5492,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1028459438}
   - {fileID: 1950506128}
+  - {fileID: 1028459438}
   - {fileID: 1424868101}
   - {fileID: 260308457}
   - {fileID: 55363338}
@@ -5482,7 +5510,7 @@ GameObject:
   - component: {fileID: 1630411438}
   - component: {fileID: 1630411439}
   m_Layer: 0
-  m_Name: nubes (2)
+  m_Name: nubes_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5574,7 +5602,7 @@ GameObject:
   - component: {fileID: 1632007105}
   - component: {fileID: 1632007106}
   m_Layer: 0
-  m_Name: nubes (3)
+  m_Name: nubes_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5666,7 +5694,7 @@ GameObject:
   - component: {fileID: 1649012198}
   - component: {fileID: 1649012199}
   m_Layer: 0
-  m_Name: vereda (1)
+  m_Name: vereda_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5734,7 +5762,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e59e6c7525fb1bb4daf1f954a8a86ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6286,7 +6314,7 @@ GameObject:
   - component: {fileID: 1738084626}
   - component: {fileID: 1738084627}
   m_Layer: 0
-  m_Name: vereda (3)
+  m_Name: vereda_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6354,7 +6382,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e59e6c7525fb1bb4daf1f954a8a86ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6771,7 +6799,7 @@ GameObject:
   - component: {fileID: 1901304964}
   - component: {fileID: 1901304965}
   m_Layer: 0
-  m_Name: calle-manoAeropuerto_v2_0 (1)
+  m_Name: calle-manoAeropuerto_v2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6839,7 +6867,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7542419563621813649, guid: ecc32760a49ab634886715fac79eab01, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7046,7 +7074,7 @@ GameObject:
   - component: {fileID: 1929094372}
   - component: {fileID: 1929094373}
   m_Layer: 0
-  m_Name: rambla (1)
+  m_Name: rambla_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7061,7 +7089,7 @@ Transform:
   m_GameObject: {fileID: 1929094371}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.09411621, y: 0.21881104, z: 0}
+  m_LocalPosition: {x: -0.4, y: 0.21881104, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7114,7 +7142,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4c367296a05043242ac7d24ec034e70a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7138,7 +7166,7 @@ GameObject:
   - component: {fileID: 1950506128}
   - component: {fileID: 1950506129}
   m_Layer: 0
-  m_Name: casas (4)
+  m_Name: casas_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7696,7 +7724,7 @@ GameObject:
   - component: {fileID: 2035341498}
   - component: {fileID: 2035341499}
   m_Layer: 0
-  m_Name: vereda (4)
+  m_Name: vereda_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7764,7 +7792,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e59e6c7525fb1bb4daf1f954a8a86ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7892,7 +7920,7 @@ GameObject:
   - component: {fileID: 2131952733}
   - component: {fileID: 2131952734}
   m_Layer: 0
-  m_Name: cielo
+  m_Name: cielo_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7984,7 +8012,7 @@ GameObject:
   - component: {fileID: 2132018196}
   - component: {fileID: 2132018197}
   m_Layer: 0
-  m_Name: nubes (1)
+  m_Name: nubes_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8076,7 +8104,7 @@ GameObject:
   - component: {fileID: 2133846203}
   - component: {fileID: 2133846204}
   m_Layer: 0
-  m_Name: cielo (2)
+  m_Name: cielo_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
