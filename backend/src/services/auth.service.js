@@ -101,12 +101,8 @@ export const loginService = async ({ email, dni, password }) => {
 
 
 export const registerStudentService = async (data) => {
-    // Alta automática ≠ comprobar pertenencia real al curso. Bloqueada por
-    // defecto en producción hasta que la institución valide el procedimiento
-    // de matrícula (p. ej. código de inscripción por curso).
-    if (process.env.NODE_ENV === 'production' && process.env.PUBLIC_STUDENT_ENROLLMENT_ENABLED !== 'true') {
-        throw new ServiceError('La inscripción pública de alumnos todavía no está habilitada para esta institución.', 503);
-    }
+    // La disponibilidad y el alta usan la misma política del servidor.
+    // Se conservan la verificación de correo y las validaciones académicas.
     const {
         dni,
         email,

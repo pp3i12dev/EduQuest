@@ -25,10 +25,13 @@ export async function getRegistrationAvailability(institutionId, { type = 'stude
     available: false, reason: 'INSTITUTION_INACTIVE',
     message: 'La institución seleccionada no está habilitada para nuevas inscripciones.',
   };
-  if (type === 'student' && process.env.NODE_ENV === 'production' &&
-      process.env.PUBLIC_STUDENT_ENROLLMENT_ENABLED !== 'true') return {
+  // El alta pública de alumnos es el flujo normal de EduQuest, también en Vercel.
+  // Una variable ausente o vacía habilita el registro; false permite cerrarlo
+  // globalmente. Un valor no reconocido lo cierra por precaución.
+  const enrollment = String(process.env.PUBLIC_STUDENT_ENROLLMENT_ENABLED ?? '').trim().toLowerCase();
+  if (type === 'student' && enrollment !== '' && enrollment !== 'true') return {
     available: false, reason: 'STUDENT_REGISTRATION_DISABLED',
-    message: 'La inscripción pública de alumnos todavía no fue habilitada por la institución.',
+    message: 'La inscripción pública de alumnos está desactivada temporalmente por la administración de EduQuest.',
   };
   if (!getFrontendBaseUrl()) return {
     available: false, reason: 'FRONTEND_URL_MISSING',
