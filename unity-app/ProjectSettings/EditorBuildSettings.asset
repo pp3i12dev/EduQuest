@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/Boot.unity
     guid: cf75315f7ea39ef49aea7b526bcba486
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/Welcome.unity
     guid: ce515551540852342bc3dee6975931b3
   - enabled: 0
@@ -17,7 +17,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_Project/Scenes/Login.unity
     guid: 814452d4f850b94408b5e9d85eb9c436
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/Home.unity
     guid: 24362cfd4d2cd3440a3f92f15d2f730c
   - enabled: 1

@@ -43,8 +43,20 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instancia != null && GameManager.Instancia.JuegoPausado)
-            return;
+        bool juegoPausado = GameManager.Instancia != null && GameManager.Instancia.JuegoPausado;
+        bool panelAccesoriosAbierto = accessoryPanelRoot != null && accessoryPanelRoot.activeSelf;
+
+        // Si el juego está pausado o el panel de accesorios está abierto, corta el loop de correr
+        if (juegoPausado || panelAccesoriosAbierto)
+        {
+            if (sonidoPersonaje != null)
+            {
+                sonidoPersonaje.ActualizarSonidoCorrer(false, false);
+            }
+
+            if (juegoPausado)
+                return;
+        }
 
         DetectarSuelo();
         LeerInputDeSalto();
@@ -76,7 +88,8 @@ public class PlayerController : MonoBehaviour
         // Pausa o reanuda el loop de correr según si el personaje está apoyado en el suelo
         if (sonidoPersonaje != null)
         {
-            sonidoPersonaje.ActualizarSonidoCorrer(estaEnSuelo, movimientoAutomatico);
+            bool panelAccesoriosAbierto = accessoryPanelRoot != null && accessoryPanelRoot.activeSelf;
+            sonidoPersonaje.ActualizarSonidoCorrer(!panelAccesoriosAbierto && estaEnSuelo, !panelAccesoriosAbierto && movimientoAutomatico);
         }
     }
 
