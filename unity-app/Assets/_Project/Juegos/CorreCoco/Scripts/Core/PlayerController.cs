@@ -64,24 +64,25 @@ public class PlayerController : MonoBehaviour
         if (movimientoAutomatico)
         {
             rb.linearVelocity = new Vector2(velocidadHorizontal, rb.linearVelocity.y);
-
-            if (movimientoAutomatico)
-            {
-                rb.linearVelocity = new Vector2(velocidadHorizontal, rb.linearVelocity.y);
-                //Debug.Log($"VelX: {rb.linearVelocity.x} | PosX: {transform.position.x}");
-            }
         }
     }
 
     private void DetectarSuelo()
     {
         if (puntoChequeoSuelo == null) return;
+
         estaEnSuelo = Physics2D.OverlapCircle(puntoChequeoSuelo.position, radioChequeoSuelo, capaSuelo);
+
+        // Pausa o reanuda el loop de correr según si el personaje está apoyado en el suelo
+        if (sonidoPersonaje != null)
+        {
+            sonidoPersonaje.ActualizarSonidoCorrer(estaEnSuelo, movimientoAutomatico);
+        }
     }
 
     private void LeerInputDeSalto()
     {
-        // Evita que el clic sobre la UI (o abrir el panel de accesorios) dispare un salto en el mismo frame
+        // Evita que el clic/toque sobre la UI (o abrir el panel de accesorios) dispare un salto en el mismo frame
         bool panelAccesoriosAbierto = accessoryPanelRoot != null && accessoryPanelRoot.activeSelf;
         bool punteroSobreUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         if (panelAccesoriosAbierto || punteroSobreUi)

@@ -1068,9 +1068,9 @@ Transform:
   m_GameObject: {fileID: 355381349}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.22, y: 0.06, z: 0}
+  m_LocalPosition: {x: -0.01, y: 0.04, z: 0}
   m_LocalScale: {x: 0.59999996, y: 0.59999996, z: 0.59999996}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 903626210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2847,10 +2847,10 @@ MonoBehaviour:
   velocidadHorizontal: 2.7
   fuerzaSalto: 5
   puntoChequeoSuelo: {fileID: 355381350}
-  radioChequeoSuelo: 0.15
+  radioChequeoSuelo: 0.05
   capaSuelo:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 64
   accessoryPanelRoot: {fileID: 2029910789}
   sonidoPersonaje: {fileID: 903626215}
   animator: {fileID: 903626211}

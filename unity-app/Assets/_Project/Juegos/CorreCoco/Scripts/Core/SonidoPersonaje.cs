@@ -16,6 +16,32 @@ public class SonidoPersonaje : MonoBehaviour
     [SerializeField] private AudioClip clipCorrer;
     [SerializeField] private AudioClip clipSalto;
 
+    /// <summary>
+    /// Mantiene el sonido de correr en bucle solo cuando el personaje está en el suelo y avanzando.
+    /// Si deja el suelo (por ejemplo al saltar o caer), pausa el loop.
+    /// </summary>
+    public void ActualizarSonidoCorrer(bool enSuelo, bool corriendo)
+    {
+        if (audioLoop == null || clipCorrer == null)
+            return;
+
+        if (enSuelo && corriendo)
+        {
+            if (audioLoop.clip != clipCorrer)
+                audioLoop.clip = clipCorrer;
+
+            audioLoop.loop = true;
+
+            if (!audioLoop.isPlaying)
+                audioLoop.Play();
+        }
+        else
+        {
+            if (audioLoop.isPlaying)
+                audioLoop.Pause();
+        }
+    }
+
     private void Start()
     {
         if (audioLoop != null && clipCorrer != null)
