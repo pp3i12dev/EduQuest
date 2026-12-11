@@ -35,9 +35,25 @@ public class FinPartidaBandera : MonoBehaviour
     {
         if (partidaTerminada) return;
 
-        if (otro.GetComponent<PlayerController>() != null || otro.CompareTag("Player"))
+        PlayerController player = otro.GetComponent<PlayerController>();
+        if (player == null)
+        {
+            player = otro.GetComponentInParent<PlayerController>();
+        }
+
+        if (player != null || otro.CompareTag("Player"))
         {
             partidaTerminada = true;
+
+            if (player == null)
+            {
+                player = FindFirstObjectByType<PlayerController>();
+            }
+
+            if (player != null)
+            {
+                player.AlTerminarPartida();
+            }
 
             if (audiosADetenerAlCerrar != null)
             {

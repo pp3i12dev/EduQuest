@@ -79,6 +79,16 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void AlTerminarPartida()
+    {
+        movimientoAutomatico = false;
+
+        if (sonidoPersonaje != null)
+        {
+            sonidoPersonaje.DetenerSonidoCorrer();
+        }
+    }
+
     private void DetectarSuelo()
     {
         if (puntoChequeoSuelo == null) return;

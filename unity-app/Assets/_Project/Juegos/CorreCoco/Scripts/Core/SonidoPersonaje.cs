@@ -42,6 +42,18 @@ public class SonidoPersonaje : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene por completo el loop de correr al finalizar la partida.
+    /// </summary>
+    public void DetenerSonidoCorrer()
+    {
+        if (audioLoop == null)
+            return;
+
+        audioLoop.loop = false;
+        audioLoop.Stop();
+    }
+
     private void Start()
     {
         if (audioLoop != null && clipCorrer != null)
