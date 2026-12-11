@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: 1d1b8c837a5fbb447a4930d0fa9418bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6400061097676539846
+    second: Sol-banderaArg-PixeladoRetro_0
+  - first:
+      213: 1445934939281320238
+    second: Sol-banderaArg-PixeladoRetro_1
+  - first:
+      213: 8952921324222533661
+    second: Sol-banderaArg-PixeladoRetro_2
+  - first:
+      213: 4986779529130825528
+    second: Sol-banderaArg-PixeladoRetro_3
+  - first:
+      213: 4340908695034602074
+    second: Sol-banderaArg-PixeladoRetro_4
+  - first:
+      213: -2901551830229224567
+    second: Sol-banderaArg-PixeladoRetro_5
+  - first:
+      213: -50689527663882990
+    second: Sol-banderaArg-PixeladoRetro_6
+  - first:
+      213: -5360392121883136117
+    second: Sol-banderaArg-PixeladoRetro_7
+  - first:
+      213: 1885907311537181801
+    second: Sol-banderaArg-PixeladoRetro_8
+  - first:
+      213: -5059059230151946375
+    second: Sol-banderaArg-PixeladoRetro_9
+  - first:
+      213: -8206604520887536473
+    second: Sol-banderaArg-PixeladoRetro_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1005
+        width: 39
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c78ecbc8a591d850800000000000000
+      internalID: 6400061097676539846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 0
+        width: 1259
+        height: 1210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2960389a2ef01410800000000000000
+      internalID: 1445934939281320238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 967
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10dd40828a2f3c70800000000000000
+      internalID: 8952921324222533661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_3
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 958
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83758078f89943540800000000000000
+      internalID: 4986779529130825528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_4
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 971
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5221f185710e3c30800000000000000
+      internalID: 4340908695034602074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_5
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 935
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9837dc5cbfd9bb7d0800000000000000
+      internalID: -2901551830229224567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_6
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 861
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d03c5a42aeb4ff0800000000000000
+      internalID: -50689527663882990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_7
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 695
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f6a5604cf0c95b0800000000000000
+      internalID: -5360392121883136117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 257
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9645c7735b61c2a10800000000000000
+      internalID: 1885907311537181801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_9
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 226
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97fc1292f6c9ac9b0800000000000000
+      internalID: -5059059230151946375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sol-banderaArg-PixeladoRetro_10
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 229
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a432603ba84c1e80800000000000000
+      internalID: -8206604520887536473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sol-banderaArg-PixeladoRetro_0: 6400061097676539846
+      Sol-banderaArg-PixeladoRetro_1: 1445934939281320238
+      Sol-banderaArg-PixeladoRetro_10: -8206604520887536473
+      Sol-banderaArg-PixeladoRetro_2: 8952921324222533661
+      Sol-banderaArg-PixeladoRetro_3: 4986779529130825528
+      Sol-banderaArg-PixeladoRetro_4: 4340908695034602074
+      Sol-banderaArg-PixeladoRetro_5: -2901551830229224567
+      Sol-banderaArg-PixeladoRetro_6: -50689527663882990
+      Sol-banderaArg-PixeladoRetro_7: -5360392121883136117
+      Sol-banderaArg-PixeladoRetro_8: 1885907311537181801
+      Sol-banderaArg-PixeladoRetro_9: -5059059230151946375
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
